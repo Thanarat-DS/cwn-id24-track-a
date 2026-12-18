@@ -28,8 +28,9 @@ services:
   nginx:
     image: nginx:1.27-alpine
     depends_on:
-      - mock-ai-0
-      - mock-ai-1
+      # NGINX resolves upstream names only at startup, so restart it when a mock is recreated.
+      mock-ai-0: {condition: service_started, restart: true}
+      mock-ai-1: {condition: service_started, restart: true}
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./logs:/var/log/nginx

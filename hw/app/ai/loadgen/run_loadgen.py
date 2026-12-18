@@ -27,6 +27,10 @@ def utc_from_ts(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
+def parse_utc(value: str) -> float:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+
 def nearest_rank(xs: list[float], q: float) -> float:
     if not xs:
         return 0.0
@@ -98,7 +102,8 @@ def run_level(config: str, n: int, run_idx: int, duration_s: float, warmup_s: fl
                 "t_start": utc_from_ts(t0), "t_first": utc_from_ts(t1) if status == 200 else None,
                 "t_end": utc_from_ts(t1), "status": status,
                 "request_id": req_id, "x_upstream": up, "error": err,
-                "_t0": t0, "_t1": t1,
+                # Millisecond values as written above, so a recomputation from raw matches (K10).
+                "_t0": parse_utc(utc_from_ts(t0)), "_t1": parse_utc(utc_from_ts(t1)),
             }
             with lock:
                 records.append(rec)
@@ -117,6 +122,8 @@ def run_level(config: str, n: int, run_idx: int, duration_s: float, warmup_s: fl
 
 
 def summarize_level(records: list[dict], level_start_ts: float, warmup_s: float, duration_s: float, p95_slo_ms: float) -> dict:
+    if records:
+        level_start_ts = parse_utc(records[0]["level_start"])
     w0 = level_start_ts + warmup_s
     w1 = w0 + duration_s
     counted = [r for r in records if w0 <= r["_t0"] < w1]

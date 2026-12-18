@@ -11,8 +11,8 @@ image = (
     .apt_install("nginx", "git", "ffmpeg", "libgl1", "libglib2.0-0")
     .pip_install(
         "ultralytics==8.3.253",  # train_yolo.py hooks trainer internals checked against this release
-        "torch",
-        "torchvision",
+        "torch==2.8.0",
+        "torchvision==0.23.0",
         "fastapi",
         "uvicorn[standard]",
         "pillow",
