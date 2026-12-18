@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hw"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      PORT: "8101"
+      MOCK_DELAY_MS: "${MOCK_DELAY_MS:-200}"
+      UPSTREAM_NAME: "mock-ai-0:8101"
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      PORT: "8201"
+      MOCK_DELAY_MS: "${MOCK_DELAY_MS:-200}"
+      UPSTREAM_NAME: "mock-ai-1:8201"
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./logs:/var/log/nginx
+
+  web:
+    build: ./web
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    ports:
+      - "3430:3430"
+    environment:
+      PORT: "3430"
+      DATABASE_URL: "${DATABASE_URL:-postgresql://postgres:postgres@db:5432/hw}"
+      AI_MODE: "${AI_MODE:-mock}"
+      AI_BASE_URL: "${AI_BASE_URL:-http://nginx:8080}"
+      AI_API_KEY: "${AI_API_KEY:-mock-dev-key}"
+      ENABLE_TEST_API: "${ENABLE_TEST_API:-1}"
+      AUTO_LOGIN_USER: "${AUTO_LOGIN_USER:-}"
+      TEST_KEY: "${TEST_KEY:-hw-test-key}"
+      BUG_MODE: "${BUG_MODE:-0}"
+      MOCK_DELAY_MS: "${MOCK_DELAY_MS:-200}"
+      STUDENT_TAG: "${STUDENT_TAG:-hw-24a-l278mu}"
+      VAST_INSTANCE_ID: "${VAST_INSTANCE_ID:-}"
+      GIT_COMMIT_SHORT: "${GIT_COMMIT_SHORT:-dev}"

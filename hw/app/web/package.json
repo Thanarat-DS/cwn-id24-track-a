@@ -1,0 +1,16 @@
+{
+  "name": "roadcount-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3430 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3430 -H 0.0.0.0"
+  },
+  "dependencies": {
+    "next": "15.1.7",
+    "pg": "^8.13.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

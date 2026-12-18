@@ -1,0 +1,51 @@
+# --- ความลับ: ห้ามขึ้น repository ทุก branch (หัก 10 คะแนน) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*storage*state*.json
+vast_api_key
+.modal.toml
+*vast_state*.json
+
+# --- ชุดวัดผลลับ: commit ได้เฉพาะ results/quality/manifest.csv ---
+hidden_eval/
+hidden_eval_*.zip
+
+# --- weights: แนบใน Release hw-final แทน ---
+hw/results/train/weights/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+adapter.tar.gz
+
+# --- Dataset ที่ดาวน์โหลด (ใหญ่ ไม่ต้อง commit) ---
+dataset/
+datasets/
+runs/
+
+# --- build / dependency / cache ---
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv/
+playwright-report/
+test-results/
+
+# --- ไฟล์ดิบของ evidence tools (ภาพ/วิดีโอ Vast.ai → ขึ้น evidence-live เท่านั้น) ---
+.evidence_tools/
+
+# --- ล็อกของโหมดจำลองบนเครื่องเรา ---
+hw/app/logs/*.log
+
+# --- ไฟล์ระบบ ---
+.DS_Store
+__MACOSX/
+Thumbs.db

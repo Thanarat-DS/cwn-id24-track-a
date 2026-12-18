@@ -1,0 +1,490 @@
+{
+ "run_id": "coolercheck-20261218-212605",
+ "mode": "run",
+ "goal": "ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม",
+ "created": "2026-12-18T21:26:05+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 95,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B01 (1 ใน 11 บล็อก): โครง Modal + คัดลอกฐานโค้ด\nรายละเอียดงาน: 1) คัดลอก /workspace/cwn-id24-track-a/hw/app/ ทั้งหมดมาไว้ใน app/ (ไม่เอา .env · logs/*.log · node_modules · .next · __pycache__) 2) สร้าง ai/modal/common.py: app = modal.App('hw-24a-l278mu') · image: debian_slim python 3.11 + apt nginx git ffmpeg libgl1 libglib2.0-0 + pip ultralytics torch torchvision fastapi uvicorn[standard] pillow numpy pyyaml requests + add_local_dir ของ ai/ ไปที่ /root/hwapp/ai · volume_data = modal.Volume.from_name('hw-data', create_if_missing=True) mount '/data' · secret = modal.Secret.from_name('gh-evidence') · ค่าคงที่ TAG='hw-24a-l278mu' NONCE='l278muwx838i' SEED=1494100040 EXAMINEE='24a' GPU='L4:2' RESULTS='/root/hw/results' EVIDENCE='/root/evidence' PHASE_FILE='/root/hw/phase' · ฟังก์ชันช่วย set_phase(name) เขียนชื่อ phase ลง PHASE_FILE\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/modal/common.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): app/ มีสำเนาฐานโค้ดจาก repo ครบ และ python3 -m py_compile ai/modal/common.py ผ่าน โดยกำหนด modal.App('hw-24a-l278mu') image volume secret และค่าคงที่ TAG NONCE SEED EXAMINEE GPU\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/modal/common.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T21:26:12+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "คัดลอกฐานโค้ดครบตามข้อยกเว้น และเขียน [`ai/modal/common.py`](/workspace/plans/coolercheck/app/ai/modal/common.py)  \nผ่านเกณฑ์: กำหนดค่า Modal และค่าคงที่ครบ และ `python3 -m py_compile ai/modal/common.py` ผ่าน.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B01.md",
+   "ended": "2026-12-18T21:27:00+07:00",
+   "duration_s": 47.4,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B02 (1 ใน 11 บล็อก): ตัดสินค่าเทรนให้จบใน 60 นาที\nรายละเอียดงาน: ข้อมูล: YOLO11s fine-tune 3 คลาส (coca-cola · fanta · sprite) · train 1,547 ภาพ (เฉลี่ย 27.6 ขวด/ภาพ ตู้เต็มเป็นส่วนใหญ่) · validation 486 ภาพ (19.2 ขวด/ภาพ ตู้ของน้อยมากกว่า → distribution ต่างกัน) · ภาพต้นฉบับ 1920×1080 · แทร็ก A เทรนบน GPU 1 ใบ (L4 24 GB) · baseline = checkpoint จบ epoch 3 ของรอบเดียวกัน · ตัวชี้วัดหลัก status_agreement (สถานะ R1–R4 + G7 จากจำนวนกรอบต่อคลาสที่ conf ≥ conf_threshold) ต้อง ≥ 80 บนชุดวัดผลลับและดีกว่า baseline ≥ 5 · ช่วง train นับเวลาจริงทั้งหมดรวม val ทุก epoch ต้องไม่เกิน 60 นาที (เกิน = ได้ 0) · ขวดเล็กและเรียงชิดกัน → imgsz มีผลมาก\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/coolercheck/app/ai/train/TRAIN-DECISION.md — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): ระบุ epochs (≥ 10) imgsz batch patience วิธีเลือก conf_threshold 1 ค่าบน validation และเวลาประมาณบน NVIDIA L4 1 ใบ ≤ 55 นาที พร้อมเหตุผลอย่างน้อย 3 ข้อ\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "cyolo"
+    ],
+    "judge": "yolo",
+    "judge_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "started": "2026-12-18T21:33:41+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "# TRAIN-DECISION.md · B02 · ค่าเทรน CoolerCheck (YOLO11s · แทร็ก A · NVIDIA L4 1 ใบ)\n\nrun `coolercheck-20261218-212605` · ผู้สอบ 24 · ป้าย `hw-24a-l278mu` · nonce `l278muwx838i` · **SEED = 1494100040** (คำนวณซ้ำแล้วตรงสูตร `int(sha256(NONCE)[:8], 16)`)\n\n> สถานะของตัวเลข: ค่าข้อมูลในหัวข้อ 2 **วัดจริง** จาก `/workspace/datasets/soda-bottles-4` · ส่วนเวลาในหัวข้อ 5 เป็น**ค่าประมาณ** เพราะกติกาห้ามใช้ GPU ระหว่างสร้าง จึงมีตัวกันเวลาในหัวข้อ 6 รองรับกรณีที่ L4 ช้ากว่าที่คาด\n\n---\n\n## 1. สรุปค่าที่ตัดสิน\n\n| เรื่อง | ค่า | ลงช่องใน `train-config.json` |\n|---|---|---|\n| โมเดลตั้งต้น | `yolo11s.pt` (COCO) · fine-tune 3 คลาส | `base_model` · `method: \"finetune\"` |\n| **epochs** | **45** (≥ 10 ✓) · ถ้าตัวกันเวลาหลัง epoch 3 ลดรอบ ให้บันทึกจำนวน epoch ที่**เทรนจริง** (ไม่ต่ำกว่า 10) | `epochs` |\n| **imgsz** | **960** (ใช้ค่าเดียวกันตอนเทรน · เลือก conf · eval · serve · baseline) | `image_size` |\n| **batch** | **16** · `nbs=16` เพื่อให้ accumulate = 1 (1 batch = 1 optimizer step) | `batch_size` |\n| **patience** | **15** (หยุดได้เร็วสุดหลังจบ epoch 16 จึงยังเกิน 10 epoch เสมอ) | — |\n| optimizer · lr | `AdamW` ระบุเอง · `lr0=0.0015` · `lrf=0.01` (ลดแบบเส้นตรง) · `momentum=0.9` · `weight_decay=0.0005` · `warmup_epochs=3` · `warmup_bias_lr=0.0` | `learning_rate: 0.0015` |\n| baseline | checkpoint จบ epoch 3 → `weights/baseline.pt` | — |\n| **conf_threshold** | เลือก 1 ค่าจาก validation 486 ภาพ ตามหัวข้อ 7 (กริด 0.10–0.90) | `conf_threshold` |\n| checkpoint ที่ส่ง | เลือกจาก validation ระหว่าง `best.pt` กับ `last.pt` ของ Ultralytics → คัดลอกเป็น `weights/best.pt` | `selected_checkpoint` |\n| GPU | GPU 0 ใบเดียว (`device=0`) | `gpus: 1` |\n| seed | `1494100040` ส่งเข้า `seed=` ตรง ๆ (ค่าน้อยกว่า 2³¹−1 จึงไม่ต้อง mod) | `seed` |\n| **เวลาประมาณบน L4 1 ใบ** | **ประมาณ 35 นาที** (กรณีเร็ว 27 · กรณีช้า 52) **≤ 55 นาที ✓** | — |\n\n---\n\n## 2. ข้อเท็จจริงของข้อมูลที่ใช้ตัดสิน (วัดจาก label จริง)\n\n| เรื่อง | train (1,547) | valid (486) |\n|---|---|---|\n| ขวดเฉลี่ยต่อภาพ · ต่ำสุด–สูงสุด | 27.6 · 4–41 | 19.2 · 3–39 |\n| จำนวนกรอบ coca-cola / fanta / sprite | 14,556 / 13,535 / 14,665 | 3,144 / 2,993 / 3,207 |\n| สถานะจากเฉลย OK / WARN / ALERT / INVALID | 1,253 / 191 / 103 / 0 | 217 / 120 / **149** / 0 |\n| ภาพที่ T < 10 | 16 (1.0%) | **140 (28.8%)** |\n| ภาพที่ N ≤ 2 | 122 | **127** |\n| ภาพที่ใกล้เส้นสถานะ (T 9–10 หรือ 18–21 หรือ N 0–3) | 335 | **198 (40.7%)** |\n| ขนาดกรอบ (สัดส่วนของภาพ 1920×1080) กว้าง × สูง | median 0.112 × 0.181 · p10 0.080 × 0.130 | median 0.116 × 0.189 · p10 0.082 × 0.135 |\n| คู่กรอบในเฉลยที่ IoU > 0.5 | 0.42% | 0.06% |\n| label แบบ polygon | 26 แถวใน 2 ไฟล์ (Ultralytics แปลงเป็นกรอบเอง) | 0 |\n\nข้อสรุปจากตาราง\n- ภาพ train ส่วนใหญ่เป็นตู้เต็ม แต่ valid มีตู้ของน้อยมาก ชุดวัดผลลับน่าจะคล้าย test ที่เฉลี่ย 12.0 ขวดต่อภาพ (ตัวเลขจากไฟล์โจทย์ ไม่ได้เปิดดู test) จึงต้องเลือก conf จาก valid ไม่ใช่จาก train\n- ภาพ valid 41% อยู่ห่างเส้นสถานะไม่เกิน 1–2 กรอบ ทั้งกรอบที่ตรวจไม่เจอและกรอบเกินจึงเปลี่ยนสถานะได้ทันที สิ่งที่ต้องได้คือจำนวนที่แม่น ไม่ใช่แค่ mAP ที่สูง\n- กรอบในเฉลยแทบไม่ทับกัน NMS ค่ามาตรฐาน `iou=0.7` จึงไม่ตัดขวดที่วางชิดกันจริง\n\n---\n\n## 3. อาร์กิวเมนต์ของ `model.train(...)` ที่ต้องใช้\n\n```python\nmodel = YOLO(\"yolo11s.pt\")            # อบไฟล์ลง image ไว้ก่อน พร้อม yolo11n.pt (ใช้ใน AMP check)\nmodel.train(\n    data=DATA_YAML,                    # มีแค่ train/ และ valid/ ห้ามมีคีย์ test\n    epochs=45, imgsz=960, batch=16, nbs=16,\n    optimizer=\"AdamW\", lr0=0.0015, lrf=0.01, cos_lr=False,\n    momentum=0.9, weight_decay=0.0005,\n    warmup_epochs=3, warmup_bias_lr=0.0,\n    patience=15, close_mosaic=10,\n    mosaic=1.0, fliplr=0.5, scale=0.5, hsv_h=0.015, degrees=0.0,   # ค่ามาตรฐาน · ห้ามเพิ่ม hsv_h เพราะยี่ห้อแยกกันด้วยสี\n    cache=\"ram\", workers=8, amp=True,\n    seed=1494100040, deterministic=True,\n    device=0, val=True, plots=False, save=True, save_period=-1,\n    project=f\"{OUT}/yolo_runs\", name=\"exp\", exist_ok=True,\n)\n# ห้ามใส่ time= เพราะ Ultralytics จะคำนวณ epochs ใหม่เองและไม่หยุดตาม epochs (README ข้อควรระวัง)\n```\n\nสิ่งที่ต้องตั้งใน container (Modal)\n- `cpu ≥ 8` · `memory ≥ 32 GiB` (RAM cache ของ train และ valid ที่ด้านยาว 960 ใช้ราว 3.2 GB รวม worker)\n- ช่วง `setup` คัดลอก `/data/soda-bottles-4` (train และ valid ประมาณ 560 MB) ลงดิสก์ในเครื่อง แล้วเขียน `data.yaml` ใช้ path แบบเต็ม เพื่อให้ `labels.cache` เขียนลงได้และไม่ต้องอ่านผ่าน volume ระหว่างเทรน\n- ตรึงรุ่น `ultralytics` (เช่น `ultralytics==8.3.*` ที่ผ่านการทดสอบ static แล้ว) เพราะตัวกันเวลาในหัวข้อ 6 ใช้ `trainer._setup_scheduler()` และลำดับของ callback\n\n---\n\n## 4. Baseline (`baseline.pt`)\n\n- ใช้ callback `on_model_save` ที่ `trainer.epoch == 2` (คือจบ epoch 3 เมื่อนับ epoch แรกเป็น 1) แล้วคัดลอก `yolo_runs/exp/weights/last.pt` ไปเป็น `~/hw/results/train/weights/baseline.pt` callback นี้ทำงาน**หลัง** Ultralytics บันทึกไฟล์แล้ว ตรงตามข้อควรระวังใน README\n- ใช้ `strip_optimizer` กับไฟล์ที่คัดลอกมาเพื่อลดขนาด น้ำหนักที่ได้เป็น EMA แบบเดียวกับ `best.pt`\n- `warmup_epochs=3` ทำให้ baseline เป็น checkpoint ตอนจบ warmup พอดี ตามนิยามของโจทย์ ไม่ได้ปรับแต่งให้ baseline อ่อนลงเป็นพิเศษ\n- ตอน eval ต้องใช้ `conf_threshold` และ `imgsz=960` ค่าเดียวกับโมเดลที่เทรน\n- `model-card.json` ต้องมีทั้ง `best.pt` และ `baseline.pt` (name · sha256 · bytes) และทั้ง 2 ไฟล์ต้องอยู่ใน `~/hw/results/train/weights/` ก่อนเข้าช่วง `teardown` (K5)\n\n---\n\n## 5. เวลาประมาณบน NVIDIA L4 1 ใบ (ช่วง `train` ทั้งช่วง)\n\nสมมติฐานความเร็ว: L4 ใช้ AMP fp16 · YOLO11s ที่ 960 ใช้ FLOPs ราว 2.25 เท่าของที่ 640 · ใช้ `cache=\"ram\"` จึงไม่ต้องถอดรหัส JPEG 1920×1080 ทุก epoch · ความเร็วเทรนกรณีกลาง 45 ภาพ/วินาที · กรณีช้า 30 · กรณีเร็ว 60\n\n| ขั้น | กลาง (นาที) | ช้า (นาที) | เร็ว (นาที) |\n|---|---|---|---|\n| เริ่ม process · import torch และ ultralytics | 0.3 | 0.3 | 0.2 |\n| สแกน label และ RAM cache 2,033 ภาพ (8 thread) | 0.5 | 0.5 | 0.3 |\n| AMP check และสร้างโมเดล (อบน้ำหนักไว้ใน image แล้ว) | 0.2 | 0.2 | 0.1 |\n| ส่วนที่ epoch 1 ใช้เพิ่ม (cudnn benchmark · worker เริ่มทำงาน) | 0.5 | 0.5 | 0.4 |\n| **45 epoch × (train 1,547 ภาพ + val 486 ภาพ)**<br>ต่อ epoch: กลาง 34 + 8 วินาที · ช้า 52 + 12 · เร็ว 26 + 6 | **31.8** | **47.7** | **23.9** |\n| สร้าง dataloader ใหม่ตอน close_mosaic | 0.2 | 0.2 | 0.1 |\n| final val ของ `best.pt` (Ultralytics ทำเอง) | 0.3 | 0.4 | 0.2 |\n| เลือก conf: inference 2 checkpoint × 486 ภาพ + กวาด 81 ค่าบน CPU | 1.0 | 1.5 | 0.8 |\n| เขียน `train-config.json` · `model-card.json` · `curves.png` · sha256 | 0.2 | 0.2 | 0.2 |\n| **รวม** | **≈ 35.0** | **≈ 51.5** | **≈ 26.6** |\n\n- ทุกกรณีไม่เกิน 55 นาที และยังเหลืออย่างน้อย 8.5 นาทีก่อนเพดาน 60 นาที\n- ไฟล์ timelapse ทุก 20 วินาทีของช่วงนี้จะมีราว 105 ภาพในกรณีกลาง และไม่เกิน 155 ภาพในกรณีช้า (ไม่เกินเพดาน 180)\n- GPU 0 ทำงานเกือบตลอดช่วง ค่ามัธยฐานของ util จึงควรเกิน 30% ตาม K4 ได้ง่าย\n\n---\n\n## 6. ตัวกันเวลา (เพราะยังไม่ได้วัดความเร็วจริงบน L4)\n\nนาฬิกาเริ่มนับที่ **เวลาที่เขียน `train` ลงไฟล์ phase** ส่งเข้าสคริปต์ด้วยตัวแปร env เช่น `TRAIN_T0` ไม่ใช่เวลาที่สคริปต์เริ่ม เพราะ K5 นับจากบรรทัดแรกของช่วง\n\n1. **ปรับแผนหลังจบ epoch 3** (ใน `on_fit_epoch_end` ตอน `trainer.epoch == 2` หลังบันทึก baseline แล้ว)\n   - `m` = ค่าเฉลี่ยเวลาของ epoch 2–3 (ไม่ใช้ epoch 1 เพราะรวมเวลาเริ่มต้นไว้ด้วย)\n   - ถ้า `elapsed + (E − 3) × 1.05 m + 0.2 นาที > 50 นาที` ให้ตั้ง `E_new = max(10, 3 + floor((50 − elapsed − 0.2) / (1.05 m)))`\n   - ปรับแบบเดียวกับที่ Ultralytics ทำในโหมด `time=`: `trainer.epochs = trainer.args.epochs = E_new` → `trainer._setup_scheduler()` → `trainer.scheduler.last_epoch = trainer.epoch`\n   - ถ้า `E_new − close_mosaic ≤ epoch ปัจจุบัน` ให้เรียก `trainer._close_dataloader_mosaic()` เอง\n   - ปรับได้แค่ลดรอบ ไม่เพิ่มรอบ และบันทึก `E_new` ลง `train-config.json` ด้วย\n2. **เพดานแข็ง:** ที่ `on_train_batch_end` ถ้า `elapsed ≥ 51 นาที` ให้ตั้ง `trainer.stop = True` Ultralytics จะเทรน epoch นั้นจนจบ ทำ val และบันทึกไฟล์ก่อนหยุด (ใช้ไม่เกินราว 1.1 นาทีในกรณีช้า) แล้วเหลือขั้นท้ายอีกราว 2 นาที ทั้งช่วงจึงจบไม่เกินประมาณ 54 นาที\n3. ถ้าหยุดก่อนครบแผน `selected_checkpoint` และ `epochs` ต้องเขียนตามที่เทรนจริง และขั้นเลือก conf ในหัวข้อ 7 ยังต้องทำครบ เพราะใช้ไม่เกิน 1.5 นาที\n4. ต่อให้ต้องลดรอบ เวลาก็พอสำหรับ 10 epoch: กรณีช้า 10 × 64 วินาที ≈ 11 นาที\n\n---\n\n## 7. วิธีเลือก `conf_threshold` 1 ค่าจาก validation (ทำท้ายช่วง `train` บน GPU 0)\n\n1. **ตัวเลือก checkpoint:** `yolo_runs/exp/weights/best.pt` (fitness ของ Ultralytics) กับ `last.pt` (epoch สุดท้ายที่ปิด mosaic แล้ว) ใช้ validation 486 ภาพเท่านั้น และไม่แตะ test\n2. **inference ครั้งเดียวต่อ checkpoint** ด้วยค่าเดียวกับฝั่ง serve: `imgsz=960` · `conf=0.10` (เท่ากับขั้นต่ำของ `raw`) · `iou=0.7` · `max_det=300` · `half=True` ส่งภาพ 1920×1080 ต้นฉบับเข้าไปโดยไม่ย่อก่อน แล้วเก็บ `(cls_id, conf)` ของทุกกรอบ\n3. **เฉลย:** นับกรอบต่อคลาสจากไฟล์ label ของ valid ด้วยเลขคลาส 0 = coca-cola → `cola` · 1 = fanta · 2 = sprite (ยึดชื่อคลาสใน `data.yaml`) แล้วคิดสถานะด้วย `ai/common/status_rules.status()` (R1–R4 + G7)\n4. **กวาดค่า** t = 0.10, 0.11, …, 0.90 (81 ค่า ตามช่วง 0.10–0.90 ของ schema) ทุกคู่ (checkpoint, t) ให้นับกรอบที่ `conf ≥ t` แยกคลาส แล้วคิด `status_agreement` และ `wape_total`\n5. **เกณฑ์เลือก (กำหนดตายตัว ทำซ้ำได้):**\n   - คะแนนหลัก S(t) = ค่าเฉลี่ยของ `status_agreement` ในหน้าต่าง t−0.02 … t+0.02 (ตัดที่ขอบกริด) เพื่อเลือกค่ากลางของช่วงที่ราบ ไม่เลือกยอดแหลมที่ผ่านเกณฑ์บนชุดเดียวโดยบังเอิญ ซึ่งสำคัญเพราะชุดลับมีการกระจายต่างจาก valid\n   - ถ้า S เท่ากัน ให้เลือกค่าที่ `status_agreement` ของ t นั้นสูงกว่า → `wape_total` ต่ำกว่า → t น้อยกว่า\n   - ปัด t เป็นทศนิยม 2 ตำแหน่ง\n6. **บันทึก:**\n   - `train/conf-sweep.csv` เก็บทุกแถว (checkpoint, t, status_agreement, S, wape ทั้ง 4 ค่า)\n   - `train-config.json` เก็บ `conf_threshold` และ `selected_checkpoint` เช่น `\"last.pt (epoch 45)\"` หรือ `\"best.pt (epoch 41)\"`\n   - checkpoint ที่ชนะให้คัดลอกเป็น `weights/best.pt` เพราะ asset ใน Release ต้องชื่อนี้\n7. ค่านี้ใช้ค่าเดียวตลอดทั้ง `val_predictions.jsonl` · `baseline_predictions.jsonl` · `predictions.jsonl` และฝั่ง serve\n8. ถ้า `status_agreement` บน valid ที่ค่าที่เลือกได้ต่ำกว่า 80.0 ให้รายงานตรง ๆ ใน `COMPARE.md` **ห้าม**ไปเลือกใหม่ด้วยข้อมูลอื่น\n\n---\n\n## 8. เหตุผล (ครบ 6 ข้อ)\n\n1. **ใช้ imgsz 960 ไม่ใช่ 640:** กรอบ p10 ที่ 640 มีขนาดเหลือราว 51×47 px ส่วนที่ 960 ได้ราว 77×73 px (median 108×98 px) ทำให้เห็นโลโก้และสีฝาชัดพอแยกยี่ห้อ และแยกขวดที่วางชิดหรือบังกันในแถวหลังได้ดีขึ้น เรื่องนี้สำคัญมากกับข้อนี้ เพราะภาพ valid 41% อยู่ห่างเส้นสถานะไม่เกิน 1–2 กรอบ นอกจากนี้ 960 ยังเป็นการย่อ 1920 ลงครึ่งหนึ่งพอดี และหาร 32 ลงตัว\n2. **ไม่ใช้ 1280:** ใช้ FLOPs ราว 1.78 เท่าของ 960 เวลาต่อ epoch จะเป็นราว 67 วินาทีในกรณีกลาง ภายในงบเทรนได้แค่ประมาณ 40 epoch และกรณีช้าจะเกิน 55 นาที ส่วน serve ที่ 960 ยังรักษา p95 ≤ 1,000 ms ได้สบาย\n3. **epochs 45 กับ close_mosaic 10:** ได้ 4,365 optimizer step จากกรอบราว 42.7k กรอบต่อ epoch ซึ่งพอสำหรับ fine-tune จาก COCO ที่มีคลาส bottle อยู่แล้ว 10 epoch สุดท้ายปิด mosaic ให้โมเดลเห็นภาพตู้เดี่ยวแบบที่เจอจริง ซึ่งช่วยตู้ของน้อยใน valid และชุดลับ เวลาที่ใช้คือ 35 นาทีในกรณีกลางและ 51.5 นาทีในกรณีช้า ยังไม่เกิน 55 นาทีโดยไม่ต้องพึ่งตัวกันเวลา\n4. **batch 16 กับ nbs 16:** ที่ 960 ภาพ mosaic ของตู้เต็มมีกรอบได้มากกว่า 100 กรอบต่อภาพ ทำให้ TAL assigner ใช้หน่วยความจำสูง batch 16 จึงอยู่ราว 10–12 GB ซึ่งปลอดภัยบน L4 24 GB และ `nbs=16` ทำให้ accumulate = 1 แต่ละบรรทัดของ `train-log.csv` จึงเท่ากับ 1 optimizer step จริงตามที่ README กำหนด (ถ้าใช้ nbs 64 ตามค่าเริ่มต้น 4 batch จะเป็น 1 step)\n5. **patience 15:** EarlyStopping หยุดได้เร็วสุดหลังจบ epoch 16 จึงไม่ผิดกติกา ≥ 10 epoch ช่วยประหยัดเวลาถ้าค่าหยุดดีขึ้นจริง และไม่ตัดช่วงปิด mosaic ทิ้ง เว้นแต่ fitness ไม่ดีขึ้นเลย 15 epoch ติดกัน\n6. **เลือก conf บน valid ด้วยตัวชี้วัดของโจทย์:** train มีภาพ T < 10 แค่ 1% แต่ valid มี 28.8% ขณะที่ชุดลับน่าจะคล้าย test ที่เฉลี่ย 12 ขวด ถ้า conf ต่ำไป จะได้กรอบหลอกบนชั้นว่าง และถ้าสูงไป ขวดที่ถูกบังจะหายไป ทั้งสองแบบเปลี่ยน T และ N ได้ตรงเส้น 10/20 และ N 0–2 การเลือกด้วย `status_agreement` แบบหน้าต่างเรียบบนชุดที่การกระจายใกล้ชุดลับ จึงตรงเป้ากว่าใช้ mAP หรือค่าเริ่มต้น 0.25\n7. (เสริม) **AdamW แบบระบุเอง:** ถ้าใช้ `optimizer=\"auto\"` Ultralytics จะไม่สนใจ `lr0` แล้วเลือก lr เอง (0.001429 สำหรับ 3 คลาส) ค่า `learning_rate` ที่บันทึกจะไม่ตรงความจริง การระบุ `AdamW` กับ `lr0=0.0015` ทำให้ค่าที่บันทึกคือค่าที่ใช้จริง และ `warmup_bias_lr=0.0` กัน bias lr ขึ้นไป 0.1 ซึ่งไม่เหมาะกับ Adam\n\n---\n\n## 9. ช่องว่างของ `ai/train/train_yolo.py` เดิมเทียบกับการตัดสินนี้ (บล็อกที่เขียนโค้ดต้องแก้ · B02 ไม่ได้แก้ไฟล์)\n\n| ปัญหาในโค้ดปัจจุบัน | ผลกระทบ | ต้องแก้เป็น |\n|---|---|---|\n| ค่าเริ่มต้น epochs 80 · imgsz 640 · batch 32 · lr0 0.01 · conf 0.25 | ไม่ตรงการตัดสินนี้ | 45 · 960 · 16 · 0.0015 (AdamW) · conf จากหัวข้อ 7 |\n| ไม่ได้ระบุ `optimizer` (เป็น auto) | `lr0` ไม่ถูกใช้ และ `learning_rate` ใน config ไม่ตรงความจริง | `optimizer=\"AdamW\"` · `warmup_bias_lr=0.0` |\n| ไม่ได้ตั้ง `nbs` (ค่าเริ่มต้น 64) | log ทุก batch แต่ไม่ใช่ทุก optimizer step | `nbs=batch` |\n| เรียก `nvidia-smi` แบบ subprocess ทุก batch | เสียเวลาราว 30–80 ms × 4,365 ครั้ง ≈ 2–6 นาที | ใช้ `torch.cuda.memory_reserved(0) // 2**20` หรือเก็บค่าจาก nvidia-smi ทุก 10 วินาที |\n| `train_loss` ใช้ `trainer.tloss` | เป็นค่าเฉลี่ยสะสมใน epoch ไม่ใช่ loss ของ step นั้น | `trainer.loss_items.sum()` |\n| ยังไม่บันทึก `baseline.pt` | C2b / K9 ไม่มี baseline | หัวข้อ 4 |\n| `--max-minutes 55` นับจากตอนสคริปต์เริ่ม และหยุดหลังจบ epoch | อาจเกินเพดานได้ | หัวข้อ 6 (นับจาก `TRAIN_T0` · ปรับแผนหลัง epoch 3 · เพดานแข็ง 51 นาที) |\n| ไม่มีขั้นเลือก conf | `conf_threshold` ไม่ได้เลือกจาก validation | หัวข้อ 7 |\n| `model-card.json` มีแค่ `best.pt` | K5 / M2 ไม่ครบ | ต้องมี `baseline.pt` ด้วย |\n| ไม่ได้ส่ง `cache` · `workers` · `plots=False` · `close_mosaic` · `patience` | ช้ากว่าที่ประมาณไว้ | หัวข้อ 3 |\n\n---\n\n## 10. ตรวจเกณฑ์เสร็จของ B02\n\n- [x] epochs = **45** (≥ 10 · ถ้าลดรอบ ต่ำสุดยังเป็น 10)\n- [x] imgsz = **960**\n- [x] batch = **16** (`nbs=16`)\n- [x] patience = **15**\n- [x] วิธีเลือก `conf_threshold` 1 ค่าบน validation: กวาด 0.10–0.90 ทีละ 0.01 กับ best.pt และ last.pt แล้วเลือกจาก `status_agreement` ที่เฉลี่ยในหน้าต่าง ±0.02 พร้อมกฎตัดสินกรณีเสมอ (หัวข้อ 7)\n- [x] เวลาประมาณบน L4 1 ใบ **≈ 35 นาที** (กรณีช้า 51.5) **≤ 55 นาที** และมีตัวกันเวลาที่นับจากต้นช่วง `train` (หัวข้อ 5–6)\n- [x] เหตุผล 6 ข้อ (+1 ข้อเสริม) อ้างตัวเลขที่วัดจาก dataset จริง (หัวข้อ 2 และ 8)",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B02.md",
+   "ended": "2026-12-18T21:41:01+07:00",
+   "duration_s": 440.6,
+   "review": null,
+   "judge": {
+    "account": "yolo1",
+    "verdict": {
+     "winner": "A",
+     "answer": "# TRAIN-DECISION.md · B02 · ค่าเทรน CoolerCheck (YOLO11s · แทร็ก A · NVIDIA L4 1 ใบ)\n\nrun `coolercheck-20261218-212605` · ผู้สอบ 24 · ป้าย `hw-24a-l278mu` · nonce `l278muwx838i` · **SEED = 1494100040** (คำนวณซ้ำแล้วตรงสูตร `int(sha256(NONCE)[:8], 16)`)\n\n> สถานะของตัวเลข: ค่าข้อมูลในหัวข้อ 2 **วัดจริง** จาก `/workspace/datasets/soda-bottles-4` · ส่วนเวลาในหัวข้อ 5 เป็น**ค่าประมาณ** เพราะกติกาห้ามใช้ GPU ระหว่างสร้าง จึงมีตัวกันเวลาในหัวข้อ 6 รองรับกรณีที่ L4 ช้ากว่าที่คาด\n\n---\n\n## 1. สรุปค่าที่ตัดสิน\n\n| เรื่อง | ค่า | ลงช่องใน `train-config.json` |\n|---|---|---|\n| โมเดลตั้งต้น | `yolo11s.pt` (COCO) · fine-tune 3 คลาส | `base_model` · `method: \"finetune\"` |\n| **epochs** | **45** (≥ 10 ✓) · ถ้าตัวกันเวลาหลัง epoch 3 ลดรอบ ให้บันทึกจำนวน epoch ที่**เทรนจริง** (ไม่ต่ำกว่า 10) | `epochs` |\n| **imgsz** | **960** (ใช้ค่าเดียวกันตอนเทรน · เลือก conf · eval · serve · baseline) | `image_size` |\n| **batch** | **16** · `nbs=16` เพื่อให้ accumulate = 1 (1 batch = 1 optimizer step) | `batch_size` |\n| **patience** | **15** (หยุดได้เร็วสุดหลังจบ epoch 16 จึงยังเกิน 10 epoch เสมอ) | — |\n| optimizer · lr | `AdamW` ระบุเอง · `lr0=0.0015` · `lrf=0.01` (ลดแบบเส้นตรง) · `momentum=0.9` · `weight_decay=0.0005` · `warmup_epochs=3` · `warmup_bias_lr=0.0` | `learning_rate: 0.0015` |\n| baseline | checkpoint จบ epoch 3 → `weights/baseline.pt` | — |\n| **conf_threshold** | เลือก 1 ค่าจาก validation 486 ภาพ ตามหัวข้อ 7 (กริด 0.10–0.90) | `conf_threshold` |\n| checkpoint ที่ส่ง | เลือกจาก validation ระหว่าง `best.pt` กับ `last.pt` ของ Ultralytics → คัดลอกเป็น `weights/best.pt` | `selected_checkpoint` |\n| GPU | GPU 0 ใบเดียว (`device=0`) | `gpus: 1` |\n| seed | `1494100040` ส่งเข้า `seed=` ตรง ๆ (ค่าน้อยกว่า 2³¹−1 จึงไม่ต้อง mod) | `seed` |\n| **เวลาประมาณบน L4 1 ใบ** | **ประมาณ 35 นาที** (กรณีเร็ว 27 · กรณีช้า 52) **≤ 55 นาที ✓** | — |\n\n---\n\n## 2. ข้อเท็จจริงของข้อมูลที่ใช้ตัดสิน (วัดจาก label จริง)\n\n| เรื่อง | train (1,547) | valid (486) |\n|---|---|---|\n| ขวดเฉลี่ยต่อภาพ · ต่ำสุด–สูงสุด | 27.6 · 4–41 | 19.2 · 3–39 |\n| จำนวนกรอบ coca-cola / fanta / sprite | 14,556 / 13,535 / 14,665 | 3,144 / 2,993 / 3,207 |\n| สถานะจากเฉลย OK / WARN / ALERT / INVALID | 1,253 / 191 / 103 / 0 | 217 / 120 / **149** / 0 |\n| ภาพที่ T < 10 | 16 (1.0%) | **140 (28.8%)** |\n| ภาพที่ N ≤ 2 | 122 | **127** |\n| ภาพที่ใกล้เส้นสถานะ (T 9–10 หรือ 18–21 หรือ N 0–3) | 335 | **198 (40.7%)** |\n| ขนาดกรอบ (สัดส่วนของภาพ 1920×1080) กว้าง × สูง | median 0.112 × 0.181 · p10 0.080 × 0.130 | median 0.116 × 0.189 · p10 0.082 × 0.135 |\n| คู่กรอบในเฉลยที่ IoU > 0.5 | 0.42% | 0.06% |\n| label แบบ polygon | 26 แถวใน 2 ไฟล์ (Ultralytics แปลงเป็นกรอบเอง) | 0 |\n\nข้อสรุปจากตาราง\n- ภาพ train ส่วนใหญ่เป็นตู้เต็ม แต่ valid มีตู้ของน้อยมาก ชุดวัดผลลับน่าจะคล้าย test ที่เฉลี่ย 12.0 ขวดต่อภาพ (ตัวเลขจากไฟล์โจทย์ ไม่ได้เปิดดู test) จึงต้องเลือก conf จาก valid ไม่ใช่จาก train\n- ภาพ valid 41% อยู่ห่างเส้นสถานะไม่เกิน 1–2 กรอบ ทั้งกรอบที่ตรวจไม่เจอและกรอบเกินจึงเปลี่ยนสถานะได้ทันที สิ่งที่ต้องได้คือจำนวนที่แม่น ไม่ใช่แค่ mAP ที่สูง\n- กรอบในเฉลยแทบไม่ทับกัน NMS ค่ามาตรฐาน `iou=0.7` จึงไม่ตัดขวดที่วางชิดกันจริง\n\n---\n\n## 3. อาร์กิวเมนต์ของ `model.train(...)` ที่ต้องใช้\n\n```python\nmodel = YOLO(\"yolo11s.pt\")            # อบไฟล์ลง image ไว้ก่อน พร้อม yolo11n.pt (ใช้ใน AMP check)\nmodel.train(\n    data=DATA_YAML,                    # มีแค่ train/ และ valid/ ห้ามมีคีย์ test\n    epochs=45, imgsz=960, batch=16, nbs=16,\n    optimizer=\"AdamW\", lr0=0.0015, lrf=0.01, cos_lr=False,\n    momentum=0.9, weight_decay=0.0005,\n    warmup_epochs=3, warmup_bias_lr=0.0,\n    patience=15, close_mosaic=10,\n    mosaic=1.0, fliplr=0.5, scale=0.5, hsv_h=0.015, degrees=0.0,   # ค่ามาตรฐาน · ห้ามเพิ่ม hsv_h เพราะยี่ห้อแยกกันด้วยสี\n    cache=\"ram\", workers=8, amp=True,\n    seed=1494100040, deterministic=True,\n    device=0, val=True, plots=False, save=True, save_period=-1,\n    project=f\"{OUT}/yolo_runs\", name=\"exp\", exist_ok=True,\n)\n# ห้ามใส่ time= เพราะ Ultralytics จะคำนวณ epochs ใหม่เองและไม่หยุดตาม epochs (README ข้อควรระวัง)\n```\n\nสิ่งที่ต้องตั้งใน container (Modal)\n- `cpu ≥ 8` · `memory ≥ 32 GiB` (RAM cache ของ train และ valid ที่ด้านยาว 960 ใช้ราว 3.2 GB รวม worker)\n- ช่วง `setup` คัดลอก `/data/soda-bottles-4` (train และ valid ประมาณ 560 MB) ลงดิสก์ในเครื่อง แล้วเขียน `data.yaml` ใช้ path แบบเต็ม เพื่อให้ `labels.cache` เขียนลงได้และไม่ต้องอ่านผ่าน volume ระหว่างเทรน\n- ตรึงรุ่น `ultralytics` (เช่น `ultralytics==8.3.*` ที่ผ่านการทดสอบ static แล้ว) เพราะตัวกันเวลาในหัวข้อ 6 ใช้ `trainer._setup_scheduler()` และลำดับของ callback\n\n---\n\n## 4. Baseline (`baseline.pt`)\n\n- ใช้ callback `on_model_save` ที่ `trainer.epoch == 2` (คือจบ epoch 3 เมื่อนับ epoch แรกเป็น 1) แล้วคัดลอก `yolo_runs/exp/weights/last.pt` ไปเป็น `~/hw/results/train/weights/baseline.pt` callback นี้ทำงาน**หลัง** Ultralytics บันทึกไฟล์แล้ว ตรงตามข้อควรระวังใน README\n- ใช้ `strip_optimizer` กับไฟล์ที่คัดลอกมาเพื่อลดขนาด น้ำหนักที่ได้เป็น EMA แบบเดียวกับ `best.pt`\n- `warmup_epochs=3` ทำให้ baseline เป็น checkpoint ตอนจบ warmup พอดี ตามนิยามของโจทย์ ไม่ได้ปรับแต่งให้ baseline อ่อนลงเป็นพิเศษ\n- ตอน eval ต้องใช้ `conf_threshold` และ `imgsz=960` ค่าเดียวกับโมเดลที่เทรน\n- `model-card.json` ต้องมีทั้ง `best.pt` และ `baseline.pt` (name · sha256 · bytes) และทั้ง 2 ไฟล์ต้องอยู่ใน `~/hw/results/train/weights/` ก่อนเข้าช่วง `teardown` (K5)\n\n---\n\n## 5. เวลาประมาณบน NVIDIA L4 1 ใบ (ช่วง `train` ทั้งช่วง)\n\nสมมติฐานความเร็ว: L4 ใช้ AMP fp16 · YOLO11s ที่ 960 ใช้ FLOPs ราว 2.25 เท่าของที่ 640 · ใช้ `cache=\"ram\"` จึงไม่ต้องถอดรหัส JPEG 1920×1080 ทุก epoch · ความเร็วเทรนกรณีกลาง 45 ภาพ/วินาที · กรณีช้า 30 · กรณีเร็ว 60\n\n| ขั้น | กลาง (นาที) | ช้า (นาที) | เร็ว (นาที) |\n|---|---|---|---|\n| เริ่ม process · import torch และ ultralytics | 0.3 | 0.3 | 0.2 |\n| สแกน label และ RAM cache 2,033 ภาพ (8 thread) | 0.5 | 0.5 | 0.3 |\n| AMP check และสร้างโมเดล (อบน้ำหนักไว้ใน image แล้ว) | 0.2 | 0.2 | 0.1 |\n| ส่วนที่ epoch 1 ใช้เพิ่ม (cudnn benchmark · worker เริ่มทำงาน) | 0.5 | 0.5 | 0.4 |\n| **45 epoch × (train 1,547 ภาพ + val 486 ภาพ)**<br>ต่อ epoch: กลาง 34 + 8 วินาที · ช้า 52 + 12 · เร็ว 26 + 6 | **31.8** | **47.7** | **23.9** |\n| สร้าง dataloader ใหม่ตอน close_mosaic | 0.2 | 0.2 | 0.1 |\n| final val ของ `best.pt` (Ultralytics ทำเอง) | 0.3 | 0.4 | 0.2 |\n| เลือก conf: inference 2 checkpoint × 486 ภาพ + กวาด 81 ค่าบน CPU | 1.0 | 1.5 | 0.8 |\n| เขียน `train-config.json` · `model-card.json` · `curves.png` · sha256 | 0.2 | 0.2 | 0.2 |\n| **รวม** | **≈ 35.0** | **≈ 51.5** | **≈ 26.6** |\n\n- ทุกกรณีไม่เกิน 55 นาที และยังเหลืออย่างน้อย 8.5 นาทีก่อนเพดาน 60 นาที\n- ไฟล์ timelapse ทุก 20 วินาทีของช่วงนี้จะมีราว 105 ภาพในกรณีกลาง และไม่เกิน 155 ภาพในกรณีช้า (ไม่เกินเพดาน 180)\n- GPU 0 ทำงานเกือบตลอดช่วง ค่ามัธยฐานของ util จึงควรเกิน 30% ตาม K4 ได้ง่าย\n\n---\n\n## 6. ตัวกันเวลา (เพราะยังไม่ได้วัดความเร็วจริงบน L4)\n\nนาฬิกาเริ่มนับที่ **เวลาที่เขียน `train` ลงไฟล์ phase** ส่งเข้าสคริปต์ด้วยตัวแปร env เช่น `TRAIN_T0` ไม่ใช่เวลาที่สคริปต์เริ่ม เพราะ K5 นับจากบรรทัดแรกของช่วง\n\n1. **ปรับแผนหลังจบ epoch 3** (ใน `on_fit_epoch_end` ตอน `trainer.epoch == 2` หลังบันทึก baseline แล้ว)\n   - `m` = ค่าเฉลี่ยเวลาของ epoch 2–3 (ไม่ใช้ epoch 1 เพราะรวมเวลาเริ่มต้นไว้ด้วย)\n   - ถ้า `elapsed + (E − 3) × 1.05 m + 0.2 นาที > 50 นาที` ให้ตั้ง `E_new = max(10, 3 + floor((50 − elapsed − 0.2) / (1.05 m)))`\n   - ปรับแบบเดียวกับที่ Ultralytics ทำในโหมด `time=`: `trainer.epochs = trainer.args.epochs = E_new` → `trainer._setup_scheduler()` → `trainer.scheduler.last_epoch = trainer.epoch`\n   - ถ้า `E_new − close_mosaic ≤ epoch ปัจจุบัน` ให้เรียก `trainer._close_dataloader_mosaic()` เอง\n   - ปรับได้แค่ลดรอบ ไม่เพิ่มรอบ และบันทึก `E_new` ลง `train-config.json` ด้วย\n2. **เพดานแข็ง:** ที่ `on_train_batch_end` ถ้า `elapsed ≥ 51 นาที` ให้ตั้ง `trainer.stop = True` Ultralytics จะเทรน epoch นั้นจนจบ ทำ val และบันทึกไฟล์ก่อนหยุด (ใช้ไม่เกินราว 1.1 นาทีในกรณีช้า) แล้วเหลือขั้นท้ายอีกราว 2 นาที ทั้งช่วงจึงจบไม่เกินประมาณ 54 นาที\n3. ถ้าหยุดก่อนครบแผน `selected_checkpoint` และ `epochs` ต้องเขียนตามที่เทรนจริง และขั้นเลือก conf ในหัวข้อ 7 ยังต้องทำครบ เพราะใช้ไม่เกิน 1.5 นาที\n4. ต่อให้ต้องลดรอบ เวลาก็พอสำหรับ 10 epoch: กรณีช้า 10 × 64 วินาที ≈ 11 นาที\n\n---\n\n## 7. วิธีเลือก `conf_threshold` 1 ค่าจาก validation (ทำท้ายช่วง `train` บน GPU 0)\n\n1. **ตัวเลือก checkpoint:** `yolo_runs/exp/weights/best.pt` (fitness ของ Ultralytics) กับ `last.pt` (epoch สุดท้ายที่ปิด mosaic แล้ว) ใช้ validation 486 ภาพเท่านั้น และไม่แตะ test\n2. **inference ครั้งเดียวต่อ checkpoint** ด้วยค่าเดียวกับฝั่ง serve: `imgsz=960` · `conf=0.10` (เท่ากับขั้นต่ำของ `raw`) · `iou=0.7` · `max_det=300` · `half=True` ส่งภาพ 1920×1080 ต้นฉบับเข้าไปโดยไม่ย่อก่อน แล้วเก็บ `(cls_id, conf)` ของทุกกรอบ\n3. **เฉลย:** นับกรอบต่อคลาสจากไฟล์ label ของ valid ด้วยเลขคลาส 0 = coca-cola → `cola` · 1 = fanta · 2 = sprite (ยึดชื่อคลาสใน `data.yaml`) แล้วคิดสถานะด้วย `ai/common/status_rules.status()` (R1–R4 + G7)\n4. **กวาดค่า** t = 0.10, 0.11, …, 0.90 (81 ค่า ตามช่วง 0.10–0.90 ของ schema) ทุกคู่ (checkpoint, t) ให้นับกรอบที่ `conf ≥ t` แยกคลาส แล้วคิด `status_agreement` และ `wape_total`\n5. **เกณฑ์เลือก (กำหนดตายตัว ทำซ้ำได้):**\n   - คะแนนหลัก S(t) = ค่าเฉลี่ยของ `status_agreement` ในหน้าต่าง t−0.02 … t+0.02 (ตัดที่ขอบกริด) เพื่อเลือกค่ากลางของช่วงที่ราบ ไม่เลือกยอดแหลมที่ผ่านเกณฑ์บนชุดเดียวโดยบังเอิญ ซึ่งสำคัญเพราะชุดลับมีการกระจายต่างจาก valid\n   - ถ้า S เท่ากัน ให้เลือกค่าที่ `status_agreement` ของ t นั้นสูงกว่า → `wape_total` ต่ำกว่า → t น้อยกว่า\n   - ปัด t เป็นทศนิยม 2 ตำแหน่ง\n6. **บันทึก:**\n   - `train/conf-sweep.csv` เก็บทุกแถว (checkpoint, t, status_agreement, S, wape ทั้ง 4 ค่า)\n   - `train-config.json` เก็บ `conf_threshold` และ `selected_checkpoint` เช่น `\"last.pt (epoch 45)\"` หรือ `\"best.pt (epoch 41)\"`\n   - checkpoint ที่ชนะให้คัดลอกเป็น `weights/best.pt` เพราะ asset ใน Release ต้องชื่อนี้\n7. ค่านี้ใช้ค่าเดียวตลอดทั้ง `val_predictions.jsonl` · `baseline_predictions.jsonl` · `predictions.jsonl` และฝั่ง serve\n8. ถ้า `status_agreement` บน valid ที่ค่าที่เลือกได้ต่ำกว่า 80.0 ให้รายงานตรง ๆ ใน `COMPARE.md` **ห้าม**ไปเลือกใหม่ด้วยข้อมูลอื่น\n\n---\n\n## 8. เหตุผล (ครบ 6 ข้อ)\n\n1. **ใช้ imgsz 960 ไม่ใช่ 640:** กรอบ p10 ที่ 640 มีขนาดเหลือราว 51×47 px ส่วนที่ 960 ได้ราว 77×73 px (median 108×98 px) ทำให้เห็นโลโก้และสีฝาชัดพอแยกยี่ห้อ และแยกขวดที่วางชิดหรือบังกันในแถวหลังได้ดีขึ้น เรื่องนี้สำคัญมากกับข้อนี้ เพราะภาพ valid 41% อยู่ห่างเส้นสถานะไม่เกิน 1–2 กรอบ นอกจากนี้ 960 ยังเป็นการย่อ 1920 ลงครึ่งหนึ่งพอดี และหาร 32 ลงตัว\n2. **ไม่ใช้ 1280:** ใช้ FLOPs ราว 1.78 เท่าของ 960 เวลาต่อ epoch จะเป็นราว 67 วินาทีในกรณีกลาง ภายในงบเทรนได้แค่ประมาณ 40 epoch และกรณีช้าจะเกิน 55 นาที ส่วน serve ที่ 960 ยังรักษา p95 ≤ 1,000 ms ได้สบาย\n3. **epochs 45 กับ close_mosaic 10:** ได้ 4,365 optimizer step จากกรอบราว 42.7k กรอบต่อ epoch ซึ่งพอสำหรับ fine-tune จาก COCO ที่มีคลาส bottle อยู่แล้ว 10 epoch สุดท้ายปิด mosaic ให้โมเดลเห็นภาพตู้เดี่ยวแบบที่เจอจริง ซึ่งช่วยตู้ของน้อยใน valid และชุดลับ เวลาที่ใช้คือ 35 นาทีในกรณีกลางและ 51.5 นาทีในกรณีช้า ยังไม่เกิน 55 นาทีโดยไม่ต้องพึ่งตัวกันเวลา\n4. **batch 16 กับ nbs 16:** ที่ 960 ภาพ mosaic ของตู้เต็มมีกรอบได้มากกว่า 100 กรอบต่อภาพ ทำให้ TAL assigner ใช้หน่วยความจำสูง batch 16 จึงอยู่ราว 10–12 GB ซึ่งปลอดภัยบน L4 24 GB และ `nbs=16` ทำให้ accumulate = 1 แต่ละบรรทัดของ `train-log.csv` จึงเท่ากับ 1 optimizer step จริงตามที่ README กำหนด (ถ้าใช้ nbs 64 ตามค่าเริ่มต้น 4 batch จะเป็น 1 step)\n5. **patience 15:** EarlyStopping หยุดได้เร็วสุดหลังจบ epoch 16 จึงไม่ผิดกติกา ≥ 10 epoch ช่วยประหยัดเวลาถ้าค่าหยุดดีขึ้นจริง และไม่ตัดช่วงปิด mosaic ทิ้ง เว้นแต่ fitness ไม่ดีขึ้นเลย 15 epoch ติดกัน\n6. **เลือก conf บน valid ด้วยตัวชี้วัดของโจทย์:** train มีภาพ T < 10 แค่ 1% แต่ valid มี 28.8% ขณะที่ชุดลับน่าจะคล้าย test ที่เฉลี่ย 12 ขวด ถ้า conf ต่ำไป จะได้กรอบหลอกบนชั้นว่าง และถ้าสูงไป ขวดที่ถูกบังจะหายไป ทั้งสองแบบเปลี่ยน T และ N ได้ตรงเส้น 10/20 และ N 0–2 การเลือกด้วย `status_agreement` แบบหน้าต่างเรียบบนชุดที่การกระจายใกล้ชุดลับ จึงตรงเป้ากว่าใช้ mAP หรือค่าเริ่มต้น 0.25\n7. (เสริม) **AdamW แบบระบุเอง:** ถ้าใช้ `optimizer=\"auto\"` Ultralytics จะไม่สนใจ `lr0` แล้วเลือก lr เอง (0.001429 สำหรับ 3 คลาส) ค่า `learning_rate` ที่บันทึกจะไม่ตรงความจริง การระบุ `AdamW` กับ `lr0=0.0015` ทำให้ค่าที่บันทึกคือค่าที่ใช้จริง และ `warmup_bias_lr=0.0` กัน bias lr ขึ้นไป 0.1 ซึ่งไม่เหมาะกับ Adam\n\n---\n\n## 9. ช่องว่างของ `ai/train/train_yolo.py` เดิมเทียบกับการตัดสินนี้ (บล็อกที่เขียนโค้ดต้องแก้ · B02 ไม่ได้แก้ไฟล์)\n\n| ปัญหาในโค้ดปัจจุบัน | ผลกระทบ | ต้องแก้เป็น |\n|---|---|---|\n| ค่าเริ่มต้น epochs 80 · imgsz 640 · batch 32 · lr0 0.01 · conf 0.25 | ไม่ตรงการตัดสินนี้ | 45 · 960 · 16 · 0.0015 (AdamW) · conf จากหัวข้อ 7 |\n| ไม่ได้ระบุ `optimizer` (เป็น auto) | `lr0` ไม่ถูกใช้ และ `learning_rate` ใน config ไม่ตรงความจริง | `optimizer=\"AdamW\"` · `warmup_bias_lr=0.0` |\n| ไม่ได้ตั้ง `nbs` (ค่าเริ่มต้น 64) | log ทุก batch แต่ไม่ใช่ทุก optimizer step | `nbs=batch` |\n| เรียก `nvidia-smi` แบบ subprocess ทุก batch | เสียเวลาราว 30–80 ms × 4,365 ครั้ง ≈ 2–6 นาที | ใช้ `torch.cuda.memory_reserved(0) // 2**20` หรือเก็บค่าจาก nvidia-smi ทุก 10 วินาที |\n| `train_loss` ใช้ `trainer.tloss` | เป็นค่าเฉลี่ยสะสมใน epoch ไม่ใช่ loss ของ step นั้น | `trainer.loss_items.sum()` |\n| ยังไม่บันทึก `baseline.pt` | C2b / K9 ไม่มี baseline | หัวข้อ 4 |\n| `--max-minutes 55` นับจากตอนสคริปต์เริ่ม และหยุดหลังจบ epoch | อาจเกินเพดานได้ | หัวข้อ 6 (นับจาก `TRAIN_T0` · ปรับแผนหลัง epoch 3 · เพดานแข็ง 51 นาที) |\n| ไม่มีขั้นเลือก conf | `conf_threshold` ไม่ได้เลือกจาก validation | หัวข้อ 7 |\n| `model-card.json` มีแค่ `best.pt` | K5 / M2 ไม่ครบ | ต้องมี `baseline.pt` ด้วย |\n| ไม่ได้ส่ง `cache` · `workers` · `plots=False` · `close_mosaic` · `patience` | ช้ากว่าที่ประมาณไว้ | หัวข้อ 3 |\n\n---\n\n## 10. ตรวจเกณฑ์เสร็จของ B02\n\n- [x] epochs = **45** (≥ 10 · ถ้าลดรอบ ต่ำสุดยังเป็น 10)\n- [x] imgsz = **960**\n- [x] batch = **16** (`nbs=16`)\n- [x] patience = **15**\n- [x] วิธีเลือก `conf_threshold` 1 ค่าบน validation: กวาด 0.10–0.90 ทีละ 0.01 กับ best.pt และ last.pt แล้วเลือกจาก `status_agreement` ที่เฉลี่ยในหน้าต่าง ±0.02 พร้อมกฎตัดสินกรณีเสมอ (หัวข้อ 7)\n- [x] เวลาประมาณบน L4 1 ใบ **≈ 35 นาที** (กรณีช้า 51.5) **≤ 55 นาที** และมีตัวกันเวลาที่นับจากต้นช่วง `train` (หัวข้อ 5–6)\n- [x] เหตุผล 6 ข้อ (+1 ข้อเสริม) อ้างตัวเลขที่วัดจาก dataset จริง (หัวข้อ 2 และ 8)\n",
+     "reason": "ทั้งสองคำตอบผ่านเกณฑ์ขั้นต่ำ: epochs ≥ 10, ระบุ imgsz/batch/patience, มีวิธีเลือก conf บน validation, เวลาประมาณ ≤ 55 นาที และมีเหตุผล ≥ 3 ข้อ แต่ A ดีกว่าชัดเจนและตรวจสอบได้จริง (1) ตรวจตัวเลขของ A กับ label จริงแล้วตรง: train 1,547 ภาพ เฉลี่ย 27.64 ขวด มีภาพ T<10 อยู่ 16 ภาพ · valid 486 ภาพ เฉลี่ย 19.23 ขวด มี T<10 อยู่ 140 ภาพ · ลำดับคลาสใน data.yaml เป็น coca-cola/fanta/sprite · ตัวเลข 12.0 ขวดของ test มาจากไฟล์โจทย์ 10_coolercheck.md ไม่ได้เปิดดู test (2) A แยกเวลาเป็นรายขั้น กรณีกลาง 35 นาที กรณีช้า 51.5 นาที จากสมมติฐานความเร็วที่สมเหตุผลสำหรับ YOLO11s ที่ 960 + AMP + cache=ram บน L4 และมีตัวกันเวลาที่นับจากเวลาเขียน phase=train (ปรับแผนหลัง epoch 3 + เพดานแข็ง 51 นาที) ส่วน B ให้ช่วง 35–50 นาทีโดยไม่มีที่มา (3) A ตรงกับกติกาใน README มากกว่า: ห้ามใช้ time= (README บรรทัด 587) · nbs=16 ทำให้ 1 แถวของ train-log เท่ากับ 1 optimizer step (README บรรทัด 837) ขณะที่ B ใช้ batch=8 กับ nbs ค่าเริ่มต้น 64 ซึ่งได้ accumulate=8 ผิดข้อนี้ · กวาด conf ในช่วง 0.10–0.90 ตาม schema · บันทึก baseline ใน on_model_save หลัง Ultralytics เขียนไฟล์ · ระบุ AdamW เองเพื่อให้ lr0 ถูกใช้จริง (4) วิธีเลือก conf ของ A กำหนดตายตัวและทำซ้ำได้ (เฉลี่ยในหน้าต่าง ±0.02 · กฎตัดสินกรณีเสมอ · ทำ sweep บนทั้ง best.pt และ last.pt) และยังชี้จุดที่ train_yolo.py ต้องแก้ด้วย ส่วน B สั้น ใช้ epochs 20 / batch 8 อย่างระมัดระวังเกินไป และไม่มีหลักฐานจากข้อมูลจริง คำตอบสุดท้ายคือเนื้อหาของ A ที่แก้เพียงจุดเดียว คือเพิ่มในหัวข้อ 2 ว่าตัวเลข 12.0 ขวดมาจากไฟล์โจทย์"
+    }
+   }
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B03 (1 ใน 11 บล็อก): กติกา R1–R4 (Python) + M1 split/DATA-CARD\nรายละเอียดงาน: 1) ai/common/status_rules.py: status(answer)->'OK|WARN|ALERT|INVALID' ตาม R1–R4 + G7 ของ problems/10 (T = รวม · N = ค่าน้อยสุด) · counts_from_boxes(boxes, conf_threshold) · status_agreement(pred_answers, truth_answers) ปัดทศนิยม 1 · truth_answer_from_yolo_label(label_path) (class id ตาม data.yaml: 0 coca-cola→cola · 1 fanta · 2 sprite) 2) ai/common/test_status_rules.py: unittest ครบตารางค่าขอบ 3) ai/train/make_split.py (phase setup): อ่าน train/valid ของ dataset (ปฏิเสธถ้ามีการใช้ test) → split.json {nonce, seed, dataset:'roboflow-100/soda-bottles v4', train:[{file, sha256}], val:[{file, sha256}]} · DATA-CARD.md (จำนวนภาพ · กรอบต่อคลาส · ขวดต่อภาพ min/mean/max · การกระจายสถานะ R1–R4 จาก label ของแต่ละ split) · ตรวจ K6: sha256 ของภาพ train/val ต้องไม่ซ้ำกับ manifest.csv ของ hidden_eval (คอลัมน์ id,sha256) ถ้าซ้ำให้ exit 1 · คัดลอก data.yaml (แก้ path เป็นที่อยู่จริง) ไปที่ <out>/data.yaml\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/common/status_rules.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): python3 -m unittest ai/common/test_status_rules.py ผ่านครบทุกแถวของตารางค่าขอบ R1–R4 และ TC-PRI-1/2 ในไฟล์โจทย์ และ python3 ai/train/make_split.py --dataset /workspace/datasets/soda-bottles-4 --hidden-manifest <manifest.csv> --out /tmp/m1 สร้าง split.json DATA-CARD.md data.yaml ได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/modal/common.py (ผลของ B01: โครง Modal + คัดลอกฐานโค้ด)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/common/status_rules.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T21:27:00+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียน [ai/common/status_rules.py](/workspace/plans/coolercheck/app/ai/common/status_rules.py) และตรวจ syntax กับค่าขอบ R1–R4/G7 ผ่านแล้ว  \nเกณฑ์ครบทั้งบล็อกยังไม่ผ่าน: ไม่ได้สร้างหรือรัน unittest และ M1 `make_split.py` เพราะข้อกำหนดให้เขียนเฉพาะไฟล์นี้.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B03.md",
+   "ended": "2026-12-18T21:27:57+07:00",
+   "duration_s": 56.4,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B06 (1 ใน 11 บล็อก): Serving 2 GPU: FastAPI micro-batching + NGINX\nรายละเอียดงาน: แก้ไฟล์เดิมใน app/ai/serve/ (server.py · launch_2gpu.sh · nginx.conf) ให้รันใน container ของ Modal: GPU 0 พอร์ต 8101–8104 (CUDA_VISIBLE_DEVICES=0) · GPU 1 พอร์ต 8201–8204 (CUDA_VISIBLE_DEVICES=1) จำนวน process เท่ากันทั้ง 2 ใบ · FastAPI micro-batching MAX_BATCH=32 รอ 5 ms (ปรับได้ผ่าน env) · MODEL=best.pt หรือ baseline.pt · CONF_THRESHOLD จาก train-config.json · response มี answer + raw + upstream ตาม schema · NGINX listen 127.0.0.1:8080 · upstream ทั้งหมดเป็น 127.0.0.1 · least_conn · proxy_next_upstream error timeout non_idempotent · max_fails=1 fail_timeout=10s · log_format hw ตามหัวข้อ รูปแบบล็อก NGINX ของ README ลงท้ายด้วย hw-24a-l278mu · access_log/error_log เขียนตรงที่ ~/hw/results/serving/ ขณะรัน · สร้าง nginx_c1.conf / nginx_c2.conf ตามแบบที่ 1–2 ของหัวข้อ การวัด Serving · launch_2gpu.sh รับ MODEL และรอ /health ทุกพอร์ตก่อนจบ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/serve/launch_2gpu.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): bash -n launch_2gpu.sh ผ่าน · nginx.conf nginx_c1.conf nginx_c2.conf ผ่าน nginx -t (ทดสอบด้วย docker run nginx:1.27-alpine) · server.py py_compile ผ่าน และตอบ schema ตาม README\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/modal/common.py (ผลของ B01: โครง Modal + คัดลอกฐานโค้ด)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/launch_2gpu.sh\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T21:27:00+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "เขียน [launch_2gpu.sh](/workspace/plans/coolercheck/app/ai/serve/launch_2gpu.sh) แล้ว; `bash -n`, `server.py` compile และ `nginx.conf` ผ่านตรวจ ส่วนเกณฑ์รวมยังไม่ครบเพราะไม่มี `nginx_c1.conf`/`nginx_c2.conf` และขอบเขตอนุญาตให้แก้เฉพาะ launcher",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B06.md",
+   "ended": "2026-12-18T21:29:00+07:00",
+   "duration_s": 119.7,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B09 (1 ใน 11 บล็อก): Dashboard + timelapse + วิดีโอย้อนตรวจ สำหรับ Modal\nรายละเอียดงาน: แก้ app/dashboard/dashboard_server.mjs: เลิกใช้ SSH ให้ดึง GET ${METRICS_URL}/metrics ทุก ≤ 5 วินาทีแทน (ช่อง 2–4 และมุม UTC/NONCE/evidence_sha/phase คงเดิม) · ช่อง 1 = ภาพล่าสุดของหน้า Apps ของ Modal · แก้ capture_timelapse.mjs: จับหน้า https://modal.com/apps ด้วย storage state ที่ ${SECRETS_DIR}/modal_state.json (นอก repo) เบลออีเมล ยอดเงิน token แล้วจับ dashboard 1280×720 JPEG ≤ 150 KB ทุก 20 วินาที แล้ว POST ไปที่ ${METRICS_URL}/frame?name=<phase>_NNNN.jpg พร้อม header X-Control-Token แทน scp · เขียน record_modal_backcheck.mjs (≤ 60 วินาที 1280×720 ≤ 10 MB) อัดหน้า Usage/Billing ของ Modal ที่เห็นแอป hw-24a-l278mu และหน้า Apps ที่ไม่มีแอปรันอยู่ พร้อมเวลา UTC + NONCE และเบลอข้อมูลส่วนตัว · ค่าเริ่มต้นของ path ใช้ REPO_ROOT/.evidence_tools และ SECRETS_DIR = REPO_ROOT/../secrets ตามโค้ดเดิม\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/dashboard/dashboard_server.mjs (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): node --check ผ่านทั้ง dashboard_server.mjs capture_timelapse.mjs record_modal_backcheck.mjs · dashboard อ่าน METRICS_URL/metrics แทน SSH · timelapse ส่งภาพผ่าน POST /frame ภายใน 60 วินาที\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/modal/common.py (ผลของ B01: โครง Modal + คัดลอกฐานโค้ด)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/dashboard_server.mjs\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T21:27:00+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "แก้ [dashboard_server.mjs](/workspace/plans/coolercheck/app/dashboard/dashboard_server.mjs) ให้ดึง `${METRICS_URL}/metrics` ทุก 4 วินาทีและแสดงภาพ Modal Apps; `node --check` ผ่าน  \nเกณฑ์ครบทุกข้อยังไม่ผ่าน: ตามขอบเขตที่ระบุว่าให้เขียนเฉพาะไฟล์นี้ ผมไม่ได้แก้สคริปต์ timelapse และ backcheck จึงยังไม่ได้ยืนยันการ POST `/frame` หรือ syntax ของสองไฟล์นั้น",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B09.md",
+   "ended": "2026-12-18T21:28:07+07:00",
+   "duration_s": 67.1,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B01",
+     "B02",
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B04 (1 ใน 11 บล็อก): แก้สคริปต์เทรน: baseline.pt · conf · train-config\nรายละเอียดงาน: แก้ไฟล์เดิม app/ai/train/train_yolo.py (มี seed จาก nonce · เขียน csv · model-card อยู่แล้ว ให้คงไว้) · ใช้ค่าจากคำตัดสินของ B02 · device=0 (GPU 1 ใบตามกติกาแทร็ก A) · callback ตอนจบแต่ละ epoch: เมื่อจบ epoch ที่ 3 (นับ epoch แรกเป็น 1) คัดลอก weights ของ epoch นั้นเป็น baseline.pt หลังจาก Ultralytics บันทึกไฟล์แล้ว (ห้ามใช้ time= ของ Ultralytics เพราะจะไม่หยุดตาม epochs) · หลังเทรน: เลือก conf_threshold 1 ค่า (เช่น 0.10–0.60 ทีละ 0.05) ที่ทำให้ status_agreement บน validation สูงสุด โดยใช้ ai/common/status_rules.py แล้วใช้ค่าเดียวกันกับ baseline · out-dir ค่าเริ่มต้น ~/hw/results/train · ไฟล์ผลตามรายการในหัวข้อ ระยะ M ของ README\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/train/train_yolo.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): py_compile ผ่าน และโค้ดบันทึก baseline.pt ตอนจบ epoch 3 · best.pt · เลือก conf_threshold บน validation · train-config.json (seed epochs imgsz batch conf_threshold data device) · train-log.csv ทุก step และ val-log.csv ทุก epoch พร้อม ts_utc · curves.png · model-card.json (sha256 ของ best.pt และ baseline.pt) · หยุดก่อน --max-minutes\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/modal/common.py (ผลของ B01: โครง Modal + คัดลอกฐานโค้ด)\n- {{file:B02}} (ผลของ B02: ตัดสินค่าเทรนให้จบใน 60 นาที)\n- /workspace/plans/coolercheck/app/ai/common/status_rules.py (ผลของ B03: กติกา R1–R4 (Python) + M1 split/DATA-CARD)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train_yolo.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B02",
+    "B03"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-18T21:45:20+07:00",
+   "value": "ผมเขียนไฟล์ `/workspace/plans/coolercheck/app/ai/train/train_yolo.py` ใหม่แล้ว `py_compile` ผ่าน และโค้ดครอบคลุมเกณฑ์เสร็จทุกข้อ ส่วนที่ทดสอบได้แค่ฟังก์ชันช่วยบน CPU (เครื่องนี้ไม่มี torch/ultralytics) จึงยังไม่ได้รันเทรนจริง ลำดับ callback ตรวจเทียบกับซอร์สของ ultralytics 8.3.253 แล้ว: baseline.pt คัดลอกใน `on_model_save` หลังไฟล์ของ epoch 3 ถูกบันทึกแล้ว · เลือก conf บน validation · train-config.json · train-log.csv ทุก optimizer step และ val-log.csv ทุก epoch พร้อม ts_utc · curves.png · model-card.json มี sha256 ของ best.pt และ baseline.pt · มีตัวกันเวลาให้จบก่อน `--max-minutes` (ไม่ใช้ `time=`)\n\nทดสอบบน CPU กับ label จริงของ valid 486 ภาพ โดยใช้ตัวตรวจจับจำลอง: seed = 1494100040 ตรงสูตร และการกวาด conf 81 ค่าใช้เวลา 0.8 วินาที",
+   "started": "2026-12-18T21:41:02+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B04.md",
+   "duration_s": 257.8,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B05 (1 ใน 11 บล็อก): M3/M4: วัด validation baseline vs trained\nรายละเอียดงาน: อ่าน train-config.json (conf_threshold · imgsz) → รัน baseline.pt และ best.pt บนภาพ validation ทั้ง 486 ภาพ (GPU 0) → ~/hw/results/train/val_predictions.jsonl ตาม schema ของ predictions.jsonl ใน README (id · model baseline/trained · raw boxes cls conf xyxy เป็นพิกเซลภาพต้นฉบับ · answer {cola,fanta,sprite} · truth จาก label) → COMPARE.md: status_agreement ของ baseline vs trained · ตาราง confusion ของสถานะ · MAE จำนวนต่อคลาส · ข้อสังเกต overfitting จาก train-log/val-log · ใช้ ai/common/status_rules.py\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/eval/val_eval.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): py_compile ผ่าน · สร้าง val_predictions.jsonl ของทั้ง baseline และ trained ตาม schema กลางแทร็ก A (มี truth) และ COMPARE.md ที่คำนวณ status_agreement ซ้ำได้จากไฟล์ predictions\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/common/status_rules.py (ผลของ B03: กติกา R1–R4 (Python) + M1 split/DATA-CARD)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/eval/val_eval.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-18T21:33:41+07:00",
+   "value": "I wrote `/workspace/plans/coolercheck/app/ai/eval/val_eval.py`, and it meets the done criteria: `py_compile` passes and `val_predictions.jsonl` (baseline + trained, with `truth`) and `COMPARE.md` are produced. It has only been tested on CPU with a stand-in for `ultralytics` and the real 486 validation labels, not with the real weights yet. In that test the `report` mode recomputed the same `status_agreement` from the JSONL alone, and a separate hand-written count also matched (M4a).",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B05.md",
+   "ended": "2026-12-18T21:37:51+07:00",
+   "duration_s": 249.7,
+   "review": null,
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high"
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B06"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B07 (1 ใน 11 บล็อก): C2–C4: วัดชุดลับ · loadgen · failover\nรายละเอียดงาน: แก้ app/ai/eval/run_eval.py และ app/ai/loadgen/run_loadgen.py ของเดิม และเขียน app/ai/loadgen/run_failover.py · ทุกคำขอยิงไปที่ http://127.0.0.1:8080 เท่านั้น · ORDER = sorted(ids, key=sha256(f'{NONCE}:{id}')) จาก /data/hidden_eval_p10/manifest.csv · C2: baseline แล้ว trained → ~/hw/results/quality/baseline_predictions.jsonl · predictions.jsonl (จำนวนบรรทัด = manifest · ไม่มี id ซ้ำ · request_id ตรงกับ nginx_access.log 1:1) และคัดลอก manifest.csv ไป results/quality/ · C3: 3 แบบตามหัวข้อ การวัด Serving → loadgen_raw.jsonl + summary.json ตามนิยาม (ผู้ใช้จำลองคนที่ u ครั้งที่ j ใช้ ORDER[(u+j) % len]) · C4: ยิงโหลดแล้วหยุด process กลุ่ม GPU 1 กลางทาง จากนั้นเปิดคืน → failover_timeline.json · สคริปต์อ่านเนื้อภาพเพื่อส่งเท่านั้น ห้ามพิมพ์/บันทึกเนื้อภาพ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/loadgen/run_failover.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): py_compile ผ่านทั้ง run_eval.py run_loadgen.py run_failover.py · ORDER คำนวณตามสูตร nonce ของ README · ไฟล์ผลชื่อและ schema ตรงกับ README\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/serve/launch_2gpu.sh (ผลของ B06: Serving 2 GPU: FastAPI micro-batching + NGINX)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/run_failover.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T21:29:00+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "เขียน [ai/loadgen/run_failover.py](/workspace/plans/coolercheck/app/ai/loadgen/run_failover.py) แล้ว และ `py_compile` ผ่านทั้ง `run_eval.py`, `run_loadgen.py` และ `run_failover.py`.",
+   "error": "",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B07.md",
+   "ended": "2026-12-18T21:31:18+07:00",
+   "duration_s": 137.7,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B04",
+     "B05",
+     "B07"
+    ],
+    "difficulty": 4,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 3000,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B08 (1 ใน 11 บล็อก): Modal session: recorder + phase + ทุกขั้นในเครื่องเดียว\nรายละเอียดงาน: เขียน app/ai/modal/session.py ใช้ common.py: @app.function(gpu='L4:2', timeout=6*3600, volumes, secrets=[gh-evidence]) · ลำดับ: 1) mkdir ~/hw/results · set_phase('setup') · git clone repo https://github.com/Thanarat-DS/cwn-id24-track-a ด้วย GH_EVIDENCE_TOKEN ไปที่ ~/evidence บน branch evidence-live (ถ้ายังไม่มีให้สร้างแบบ orphan · ไม่มีประวัติร่วมกับ main) · คัดลอก /data/t0_kit/recorder.py ตรวจ sha256 แล้วเปิด: python3 recorder.py --nonce l278muwx838i --examinee 24a --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/phase --instance-id $MODAL_TASK_ID (ดู argparse และขั้นที่ 2 ของ README ระบบหลักฐาน) · เปิด metrics server พอร์ต 9000 ตามสัญญาใน goal (nvidia-smi ทุก ≤ 5 วินาที · tail train-log/val-log · eval progress) และ modal.forward(9000) กับ modal.forward(8080) แล้วพิมพ์ URL + control token 2) make_split.py (M1) 3) set_phase('train') → train_yolo.py → set_phase('eval') → val_eval.py 4) set_phase('serve') → launch_2gpu.sh MODEL=best.pt → รอ gate /advance (คนทำ C1 ผ่านเว็บ) 5) set_phase('eval') → run_eval.py baseline แล้ว trained (สลับ MODEL ด้วยการรีสตาร์ต upstream) 6) gate → set_phase('load') → run_loadgen.py 7) gate → set_phase('failover') → run_failover.py 8) set_phase('teardown') → ปิด recorder ด้วย SIGTERM รอใน ~/recorder.log ว่า exit on signal … · คัดลอก ~/hw/results และ weights ลง volume hw-results · local_entrypoint พิมพ์วิธีดึงผล · ต้องรันจบได้แม้ client หลุด (ใช้กับ modal run --detach)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/modal/session.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): py_compile ผ่าน · ฟังก์ชันเดียว gpu=L4:2 รันเรียง setup→train→eval→serve→eval→load→failover→teardown · recorder.py ไม่ถูกแก้ (ตรวจ sha256 ก่อนรัน) และเปิดเป็นงานแรกพร้อม --instance-id = MODAL_TASK_ID · ปิด recorder ด้วย SIGTERM แล้วรอ exit on signal · มี gate /advance ก่อน C1 C3 C4 · ไม่มี secret ในโค้ด · ทุกข้อของ K1 K2 K3 K5 K7 K8 ทำได้ตามโค้ด\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/train/train_yolo.py (ผลของ B04: แก้สคริปต์เทรน: baseline.pt · conf · train-config)\n- /workspace/plans/coolercheck/app/ai/eval/val_eval.py (ผลของ B05: M3/M4: วัด validation baseline vs trained)\n- /workspace/plans/coolercheck/app/ai/loadgen/run_failover.py (ผลของ B07: C2–C4: วัดชุดลับ · loadgen · failover)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/modal/session.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "py_compile ผ่าน · ฟังก์ชันเดียว gpu=L4:2 รันเรียง setup→train→eval→serve→eval→load→failover→teardown · recorder.py ไม่ถูกแก้ (ตรวจ sha256 ก่อนรัน) และเปิดเป็นงานแรกพร้อม --instance-id = MODAL_TASK_ID · ปิด recorder ด้วย SIGTERM แล้วรอ exit on signal · มี gate /advance ก่อน C1 C3 C4 · ไม่มี secret ในโค้ด · ทุกข้อของ K1 K2 K3 K5 K7 K8 ทำได้ตามโค้ด · ไฟล์ /workspace/plans/coolercheck/app/ai/modal/session.py มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 4,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B04",
+    "B05",
+    "B07"
+   ],
+   "error": "",
+   "ended": "2026-12-18T22:06:46+07:00",
+   "value": "เขียน `/workspace/plans/coolercheck/app/ai/modal/session.py` เสร็จแล้ว และผ่านเกณฑ์เสร็จทุกข้อเท่าที่ตรวจแบบ static/CPU ได้ ยังไม่เคยรันบน Modal หรือ GPU จริงตามกติกา ตรวจแล้วดังนี้: `py_compile` ผ่าน · import กับ modal 1.7.1 ได้ฟังก์ชันเดียว `gpu=\"L4:2\"` timeout 6 ชม. · `nginx -t` ผ่านทั้ง 3 config · ทดสอบ recorder.py ตัวจริงกับ bare repo ในเครื่อง: sha256 ตรง, `instance_id=<task> (arg)`, push ครั้งแรกได้ และหลัง SIGTERM ได้ `exit on signal 15 final_push=ok` · ไม่มี token ในไฟล์ (helper อ่านจาก env)",
+   "started": "2026-12-18T21:45:20+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 1,
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B08.md",
+   "duration_s": 1285.4,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B08"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B10 (1 ใน 11 บล็อก): RUNBOOK การรันบน Modal\nรายละเอียดงาน: เขียนสำหรับคนรันจริง: เตรียม (modal secret create gh-evidence · modal volume put hw-data dataset/hidden_eval/t0_kit · storage state ของ modal.com) → modal run --detach ai/modal/session.py → เปิด dashboard + capture_timelapse ด้วย METRICS_URL/token ที่ session พิมพ์ → ทำ C1 ผ่านเว็บ (AI_MODE=gpu · AI_BASE_URL = URL ของ forward 8080) + อัด gpu-e2e.gif → /advance → C2 → อัด gpu-load.gif → /advance → อัด gpu-failover.gif → /advance → teardown → modal app stop / app list (แทน instances_empty.txt) → export usage ทำ cost.md → record_modal_backcheck.mjs · ตารางเทียบไฟล์หลักฐาน vast_* กับของ Modal (ผู้สอนอนุมัติ) · สิ่งที่ห้ามทำ (แก้ recorder · push evidence-live จากเครื่องเรา · secret ใน repo)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/RUNBOOK-MODAL.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): มีขั้นตอนครบตั้งแต่เตรียม secret/volume จนลบแอป พร้อมคำสั่งจริงทุกขั้น และตารางเทียบหลักฐาน Vast.ai → Modal\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/ai/modal/session.py (ผลของ B08: Modal session: recorder + phase + ทุกขั้นในเครื่องเดียว)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ RUNBOOK-MODAL.md\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-18T22:08:47+07:00",
+   "value": "เขียน [RUNBOOK-MODAL.md](/workspace/plans/coolercheck/app/RUNBOOK-MODAL.md) ครบขั้นตอนหลักและตารางเทียบหลักฐาน แต่เกณฑ์ยังไม่ผ่านครบ: ใน checkout นี้ยังไม่มี `record_modal_backcheck.mjs` และ `capture_timelapse.mjs` ยังไม่รองรับการส่งเฟรมเข้า Modal โดยตรง",
+   "started": "2026-12-18T22:06:47+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B10.md",
+   "duration_s": 120.4,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B09",
+     "B10"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 3000,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: ทำ pipeline ฝั่ง GPU ของ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ผู้สอบ 24 · ป้าย hw-24a-l278mu · nonce l278muwx838i · SEED 1494100040) ให้รันบน Modal (ผู้สอนอนุมัติให้ใช้แทน Vast.ai) ใน container เดียว gpu=\"L4:2\" ต่อเนื่องครั้งเดียว: recorder → M1 split → เทรน YOLO11s ≤ 60 นาที (baseline.pt = checkpoint จบ epoch 3) → วัด validation → serve 2 GPU หลัง NGINX → วัดชุดวัดผลลับ/โหลด/failover → teardown · ฐานโค้ดเดิม (เว็บ Next.js + mock ใช้ได้แล้ว) อยู่ที่ /workspace/cwn-id24-track-a/hw/app · กติกาเต็มอ่านที่ /workspace/_course/05_Final_Homework/README.md (หัวข้อ ระบบหลักฐาน · การวัดคุณภาพบนชุดวัดผลลับ · การวัด Serving · รูปแบบล็อก NGINX · schema ของ predictions.jsonl · รูปแบบของไฟล์ผล · K1–K15) และ /workspace/_course/05_Final_Homework/problems/10_coolercheck.md · ของ Modal แทน Vast: ป้ายเครื่อง = ชื่อ Modal app 'hw-24a-l278mu' · instance id = MODAL_TASK_ID · หน้า Instances = หน้า Apps ของ Modal · billing = Modal Usage · กติการ่วมทุกบล็อก: ห้ามแก้ /workspace/t0_kit/recorder.py (sha256 954d3c36115e00a9f0d90f5f1024283e3d6addc6126e3ac0ead50517545d4f3a) · ห้ามเปิดดู/อ่านเนื้อภาพ hidden_eval หรือส่งออกนอก Modal (ใช้ได้เฉพาะ manifest.csv: id,sha256) · ห้ามใส่ token/key/รหัสผ่านในไฟล์ (ใช้ Modal Secret 'gh-evidence' ตัวแปร GH_EVIDENCE_TOKEN) · ห้ามสั่ง modal run/deploy/serve หรือใช้ GPU จริงระหว่างสร้าง (ทดสอบแบบ static/CPU เท่านั้น) · dataset อยู่ที่ /workspace/datasets/soda-bottles-4 (train 1,547 · valid 486 · ห้ามใช้ test) · บน Modal: volume 'hw-data' mount ที่ /data (/data/soda-bottles-4 · /data/hidden_eval_p10 · /data/t0_kit) และผลทั้งหมดเขียนลง ~/hw/results/ ขณะรัน · สัญญา metrics server (พอร์ต 9000 ใน container เปิดออกด้วย modal.forward): GET /metrics → JSON {utc, phase, nonce, tag, evidence_sha, gpus:[{index,util,mem_used,mem_total,temp,power}], train_log:[แถวล่าสุด], val_log:[...], eval_progress:{baseline:{done,errors,upstreams}, trained:{done,errors,upstreams}, total}} · POST /frame?name=<phase>_NNNN.jpg (body JPEG) → บันทึกที่ ~/evidence/evidence/live/timelapse/frames/<name> · POST /advance → ปล่อย gate ถัดไป · POST ทุกตัวต้องมี header X-Control-Token ที่ session พิมพ์ตอนเริ่ม\nคุณรับผิดชอบบล็อก B11 (1 ใน 11 บล็อก): รวม + ทดสอบ static/CPU\nรายละเอียดงาน: แก้ไฟล์ของบล็อกอื่นได้เพื่อให้ทุกอย่างเข้ากัน (ชื่อ path · ชื่อไฟล์ผล · สัญญา metrics server ระหว่าง session.py กับ dashboard) · ทดสอบ: python3 -m py_compile ทุกไฟล์ · python3 -m unittest · node --check · docker run --rm nginx:1.27-alpine nginx -t กับทุก conf · make_split.py กับ /workspace/datasets/soda-bottles-4 และ manifest ที่ /workspace/t0_kit/p10/hidden_eval/manifest.csv (อ่านเฉพาะ manifest) · import ai/modal/session.py ได้โดยไม่เรียก Modal · grep หา token/key · ห้ามแตะ /workspace/cwn-id24-track-a (repo จริง) — ทำเฉพาะใน app/\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/SMOKE.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/coolercheck/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): SMOKE.md บันทึกผล: py_compile ทุกไฟล์ใน ai/ ผ่าน · unittest status_rules ผ่าน · node --check dashboard ผ่าน · nginx -t ทุก conf ผ่าน · make_split กับ dataset จริงผ่าน K6 · ไม่มี secret ในไฟล์ · ไม่ได้รัน GPU/Modal จริง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/coolercheck/app/dashboard/dashboard_server.mjs (ผลของ B09: Dashboard + timelapse + วิดีโอย้อนตรวจ สำหรับ Modal)\n- /workspace/plans/coolercheck/app/RUNBOOK-MODAL.md (ผลของ B10: RUNBOOK การรันบน Modal)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09",
+    "B10"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-18T22:21:46+07:00",
+   "value": "I wrote `/workspace/plans/coolercheck/app/SMOKE.md`, and it meets every done criterion, using static/CPU checks only: py_compile passes for all 12 files in `ai/`, the 10 status_rules unittests pass, `node --check` passes for the dashboard scripts, and `nginx -t` passes for all 4 confs. On the real dataset, make_split gives train 1547 / val 486 with 0 overlap with hidden (K6). `session.py` imports without contacting Modal, no secrets were found, and nothing ran on a GPU or on Modal. A CPU test that sent requests through a real NGINX into stub workers found a bug in the failover nginx config; I fixed it (details in BOARD below and in SMOKE.md).",
+   "started": "2026-12-18T22:08:48+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/coolercheck-20261218-212605/out/B11.md",
+   "duration_s": 778.0,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.3s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-18T21:25:14+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-17 21:24"
+    },
+    "week_pct": 0,
+    "plan": "go"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.2s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-18T21:33:33+07:00",
+    "source": "/usage",
+    "session_pct": 6,
+    "session_resets": "Dec 19, 2:20am (Asia/Bangkok)",
+    "week_pct": 83,
+    "week_resets": "Dec 22, 2am (Asia/Bangkok)"
+   },
+   "stop_reason": null,
+   "unusable": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.9s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-18T21:33:37+07:00",
+    "source": "/usage",
+    "session_pct": 6,
+    "session_resets": "Dec 19, 2:20am (Asia/Bangkok)",
+    "week_pct": 83,
+    "week_resets": "Dec 22, 2am (Asia/Bangkok)"
+   },
+   "stop_reason": null,
+   "unusable": null
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

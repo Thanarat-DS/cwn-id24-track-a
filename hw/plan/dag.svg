@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2470" height="825" viewBox="0 0 2470 825" font-family="Sarabun, Loma, Garuda, 'Noto Sans Thai', Tahoma, 'Noto Color Emoji', sans-serif">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a9a9a"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8590c"/></marker></defs>
+<rect width="2470" height="825" fill="#ffffff"/>
+<rect width="2470" height="64" fill="#1e3a5f"/>
+<text x="30" y="42" font-size="26" font-weight="700" fill="#fff">DAG + บัญชีที่ได้งาน · coolercheck · MAX_AGENTS=6</text>
+<text x="30" y="88" font-size="16" fill="#555">rank = ขนาด (ล้านโทเคน) + rank สูงสุดของบล็อกที่รอ · ป้ายสี = สกิลของบล็อก (รุ่น/effort จาก difficulty) · ป้ายล่าง = บัญชีที่ KC-QUEST แจก</text>
+<path d="M380,287.5 C619.0,287.5 619.0,380.0 858,380.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M380,472.5 C619.0,472.5 619.0,380.0 858,380.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M790,195.0 C824.0,195.0 824.0,195.0 858,195.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M380,287.5 C414.0,287.5 414.0,380.0 448,380.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M790,380.0 C824.0,380.0 824.0,565.0 858,565.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M1200,195.0 C1234.0,195.0 1234.0,380.0 1268,380.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M1200,565.0 C1234.0,565.0 1234.0,380.0 1268,380.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M380,287.5 C414.0,287.5 414.0,565.0 448,565.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M790,565.0 C1439.0,565.0 1439.0,380.0 2088,380.0" fill="none" stroke="#c4c4c4" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M380,287.5 C414.0,287.5 414.0,195.0 448,195.0" fill="none" stroke="#e8590c" stroke-width="4.5" marker-end="url(#ac)"/>
+<path d="M790,195.0 C824.0,195.0 824.0,380.0 858,380.0" fill="none" stroke="#e8590c" stroke-width="4.5" marker-end="url(#ac)"/>
+<path d="M1200,380.0 C1234.0,380.0 1234.0,380.0 1268,380.0" fill="none" stroke="#e8590c" stroke-width="4.5" marker-end="url(#ac)"/>
+<path d="M1610,380.0 C1644.0,380.0 1644.0,380.0 1678,380.0" fill="none" stroke="#e8590c" stroke-width="4.5" marker-end="url(#ac)"/>
+<path d="M2020,380.0 C2054.0,380.0 2054.0,380.0 2088,380.0" fill="none" stroke="#e8590c" stroke-width="4.5" marker-end="url(#ac)"/>
+<rect x="40" y="212.5" width="340" height="150" rx="10" fill="#fff4ec" stroke="#e8590c" stroke-width="3"/>
+<rect x="40" y="212.5" width="8" height="150" rx="4" fill="#059669"/>
+<text x="60" y="240.5" font-size="20" font-weight="700" fill="#111">B01<tspan font-weight="400" fill="#555"> · S 0.6M</tspan></text>
+<text x="368" y="240.5" font-size="19" font-weight="700" text-anchor="end" fill="#e8590c">rank 8.7</text>
+<text x="60" y="267.5" font-size="16" fill="#333">โครง Modal + คัดลอกฐานโค้ด</text>
+<rect x="58" y="280.5" width="308" height="28" rx="14" fill="#059669"/><text x="70" y="300.5" font-size="14" font-weight="700" fill="#fff">⚙️ cyolo · d2 codex/medium</text>
+<text x="60" y="329.5" font-size="13" fill="#777">→ ai/modal/common.py</text>
+<rect x="58" y="336.5" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="93.5" y="352.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="40" y="397.5" width="340" height="150" rx="10" fill="#fff" stroke="#bdbdbd" stroke-width="1.6"/>
+<rect x="40" y="397.5" width="8" height="150" rx="4" fill="#475569"/>
+<text x="60" y="425.5" font-size="20" font-weight="700" fill="#111">B02<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="368" y="425.5" font-size="19" font-weight="700" text-anchor="end" fill="#1f6feb">rank 8.1</text>
+<text x="60" y="452.5" font-size="16" fill="#333">ตัดสินค่าเทรนให้จบใน 60 นาที</text>
+<rect x="58" y="465.5" width="308" height="28" rx="14" fill="#475569"/><text x="70" y="485.5" font-size="14" font-weight="700" fill="#fff">⚖️ debate · d3 opus/high·codex high</text>
+<text x="60" y="514.5" font-size="13" fill="#777">→ ai/train/TRAIN-DECISION.md</text>
+<rect x="58" y="521.5" width="61.5" height="22" rx="11" fill="#2da44e"/><text x="88.75" y="537.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">yolo1</text>
+<rect x="125.5" y="521.5" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="161.0" y="537.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="202.5" y="521.5" width="61.5" height="22" rx="11" fill="#8250df"/><text x="233.25" y="537.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">yolo2</text>
+<rect x="450" y="120.0" width="340" height="150" rx="10" fill="#fff4ec" stroke="#e8590c" stroke-width="3"/>
+<rect x="450" y="120.0" width="8" height="150" rx="4" fill="#059669"/>
+<text x="470" y="148.0" font-size="20" font-weight="700" fill="#111">B03<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="778" y="148.0" font-size="19" font-weight="700" text-anchor="end" fill="#e8590c">rank 8.1</text>
+<text x="470" y="175.0" font-size="16" fill="#333">กติกา R1–R4 (Python) + M1 spl…</text>
+<rect x="468" y="188.0" width="308" height="28" rx="14" fill="#059669"/><text x="480" y="208.0" font-size="14" font-weight="700" fill="#fff">⚙️ cyolo · d2 codex/medium</text>
+<text x="470" y="237.0" font-size="13" fill="#777">→ ai/common/status_rules.py</text>
+<rect x="468" y="244.0" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="503.5" y="260.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="860" y="305.0" width="340" height="150" rx="10" fill="#fff4ec" stroke="#e8590c" stroke-width="3"/>
+<rect x="860" y="305.0" width="8" height="150" rx="4" fill="#7c3aed"/>
+<text x="880" y="333.0" font-size="20" font-weight="700" fill="#111">B04<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="1188" y="333.0" font-size="19" font-weight="700" text-anchor="end" fill="#e8590c">rank 6.6</text>
+<text x="880" y="360.0" font-size="16" fill="#333">แก้สคริปต์เทรน: baseline.pt ·…</text>
+<rect x="878" y="373.0" width="308" height="28" rx="14" fill="#7c3aed"/><text x="890" y="393.0" font-size="14" font-weight="700" fill="#fff">🧠 yolo · d3 opus/high</text>
+<text x="880" y="422.0" font-size="13" fill="#777">→ ai/train/train_yolo.py</text>
+<rect x="878" y="429.0" width="61.5" height="22" rx="11" fill="#8250df"/><text x="908.75" y="445.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">yolo2</text>
+<rect x="860" y="120.0" width="340" height="150" rx="10" fill="#fff" stroke="#bdbdbd" stroke-width="1.6"/>
+<rect x="860" y="120.0" width="8" height="150" rx="4" fill="#7c3aed"/>
+<text x="880" y="148.0" font-size="20" font-weight="700" fill="#111">B05<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="1188" y="148.0" font-size="19" font-weight="700" text-anchor="end" fill="#1f6feb">rank 6.6</text>
+<text x="880" y="175.0" font-size="16" fill="#333">M3/M4: วัด validation baselin…</text>
+<rect x="878" y="188.0" width="308" height="28" rx="14" fill="#7c3aed"/><text x="890" y="208.0" font-size="14" font-weight="700" fill="#fff">🧠 yolo · d3 opus/high</text>
+<text x="880" y="237.0" font-size="13" fill="#777">→ ai/eval/val_eval.py</text>
+<rect x="878" y="244.0" width="61.5" height="22" rx="11" fill="#2da44e"/><text x="908.75" y="260.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">yolo1</text>
+<rect x="450" y="305.0" width="340" height="150" rx="10" fill="#fff" stroke="#bdbdbd" stroke-width="1.6"/>
+<rect x="450" y="305.0" width="8" height="150" rx="4" fill="#059669"/>
+<text x="470" y="333.0" font-size="20" font-weight="700" fill="#111">B06<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="778" y="333.0" font-size="19" font-weight="700" text-anchor="end" fill="#1f6feb">rank 8.1</text>
+<text x="470" y="360.0" font-size="16" fill="#333">Serving 2 GPU: FastAPI micro-…</text>
+<rect x="468" y="373.0" width="308" height="28" rx="14" fill="#059669"/><text x="480" y="393.0" font-size="14" font-weight="700" fill="#fff">⚙️ cyolo · d3 codex/high</text>
+<text x="470" y="422.0" font-size="13" fill="#777">→ ai/serve/launch_2gpu.sh</text>
+<rect x="468" y="429.0" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="503.5" y="445.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="860" y="490.0" width="340" height="150" rx="10" fill="#fff" stroke="#bdbdbd" stroke-width="1.6"/>
+<rect x="860" y="490.0" width="8" height="150" rx="4" fill="#059669"/>
+<text x="880" y="518.0" font-size="20" font-weight="700" fill="#111">B07<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="1188" y="518.0" font-size="19" font-weight="700" text-anchor="end" fill="#1f6feb">rank 6.6</text>
+<text x="880" y="545.0" font-size="16" fill="#333">C2–C4: วัดชุดลับ · loadgen · …</text>
+<rect x="878" y="558.0" width="308" height="28" rx="14" fill="#059669"/><text x="890" y="578.0" font-size="14" font-weight="700" fill="#fff">⚙️ cyolo · d3 codex/high</text>
+<text x="880" y="607.0" font-size="13" fill="#777">→ ai/loadgen/run_failover.py</text>
+<rect x="878" y="614.0" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="913.5" y="630.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="1270" y="305.0" width="340" height="150" rx="10" fill="#fff4ec" stroke="#e8590c" stroke-width="3"/>
+<rect x="1270" y="305.0" width="8" height="150" rx="4" fill="#2563eb"/>
+<text x="1290" y="333.0" font-size="20" font-weight="700" fill="#111">B08<tspan font-weight="400" fill="#555"> · L 3M</tspan></text>
+<text x="1598" y="333.0" font-size="19" font-weight="700" text-anchor="end" fill="#e8590c">rank 5.1</text>
+<text x="1290" y="360.0" font-size="16" fill="#333">Modal session: recorder + pha…</text>
+<rect x="1288" y="373.0" width="308" height="28" rx="14" fill="#2563eb"/><text x="1300" y="393.0" font-size="14" font-weight="700" fill="#fff">🔍 review · d4 opus/xhigh·codex xhigh</text>
+<text x="1290" y="422.0" font-size="13" fill="#777">→ ai/modal/session.py</text>
+<rect x="1288" y="429.0" width="61.5" height="22" rx="11" fill="#8250df"/><text x="1318.75" y="445.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">yolo2</text>
+<rect x="1355.5" y="429.0" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="1391.0" y="445.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="450" y="490.0" width="340" height="150" rx="10" fill="#fff" stroke="#bdbdbd" stroke-width="1.6"/>
+<rect x="450" y="490.0" width="8" height="150" rx="4" fill="#059669"/>
+<text x="470" y="518.0" font-size="20" font-weight="700" fill="#111">B09<tspan font-weight="400" fill="#555"> · M 1.5M</tspan></text>
+<text x="778" y="518.0" font-size="19" font-weight="700" text-anchor="end" fill="#1f6feb">rank 3</text>
+<text x="470" y="545.0" font-size="16" fill="#333">Dashboard + timelapse + วิดีโ…</text>
+<rect x="468" y="558.0" width="308" height="28" rx="14" fill="#059669"/><text x="480" y="578.0" font-size="14" font-weight="700" fill="#fff">⚙️ cyolo · d2 codex/medium</text>
+<text x="470" y="607.0" font-size="13" fill="#777">→ dashboard/dashboard_server.mjs</text>
+<rect x="468" y="614.0" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="503.5" y="630.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="1680" y="305.0" width="340" height="150" rx="10" fill="#fff4ec" stroke="#e8590c" stroke-width="3"/>
+<rect x="1680" y="305.0" width="8" height="150" rx="4" fill="#059669"/>
+<text x="1700" y="333.0" font-size="20" font-weight="700" fill="#111">B10<tspan font-weight="400" fill="#555"> · S 0.6M</tspan></text>
+<text x="2008" y="333.0" font-size="19" font-weight="700" text-anchor="end" fill="#e8590c">rank 2.1</text>
+<text x="1700" y="360.0" font-size="16" fill="#333">RUNBOOK การรันบน Modal</text>
+<rect x="1698" y="373.0" width="308" height="28" rx="14" fill="#059669"/><text x="1710" y="393.0" font-size="14" font-weight="700" fill="#fff">⚙️ cyolo · d2 codex/medium</text>
+<text x="1700" y="422.0" font-size="13" fill="#777">→ RUNBOOK-MODAL.md</text>
+<rect x="1698" y="429.0" width="71.0" height="22" rx="11" fill="#1f6feb"/><text x="1733.5" y="445.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">cyolo1</text>
+<rect x="2090" y="305.0" width="340" height="150" rx="10" fill="#fff4ec" stroke="#e8590c" stroke-width="3"/>
+<rect x="2090" y="305.0" width="8" height="150" rx="4" fill="#7c3aed"/>
+<text x="2110" y="333.0" font-size="20" font-weight="700" fill="#111">B11<tspan font-weight="400" fill="#555"> · M 1.5M 🔒</tspan></text>
+<text x="2418" y="333.0" font-size="19" font-weight="700" text-anchor="end" fill="#e8590c">rank 1.5</text>
+<text x="2110" y="360.0" font-size="16" fill="#333">รวม + ทดสอบ static/CPU</text>
+<rect x="2108" y="373.0" width="308" height="28" rx="14" fill="#7c3aed"/><text x="2120" y="393.0" font-size="14" font-weight="700" fill="#fff">🧠 yolo · d3 opus/high</text>
+<text x="2110" y="422.0" font-size="13" fill="#777">→ SMOKE.md</text>
+<rect x="2108" y="429.0" width="61.5" height="22" rx="11" fill="#2da44e"/><text x="2138.75" y="445.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">yolo1</text>
+<rect x="40" y="716" width="24" height="24" rx="6" fill="#7c3aed"/><text x="52" y="734" font-size="14" text-anchor="middle">🧠</text><text x="72" y="733" font-size="16" fill="#333">yolo · Claude 1 บัญชี</text>
+<rect x="275" y="716" width="24" height="24" rx="6" fill="#059669"/><text x="287" y="734" font-size="14" text-anchor="middle">⚙️</text><text x="307" y="733" font-size="16" fill="#333">cyolo · Codex 1 บัญชี</text>
+<rect x="510" y="716" width="24" height="24" rx="6" fill="#2563eb"/><text x="522" y="734" font-size="14" text-anchor="middle">🔍</text><text x="542" y="733" font-size="16" fill="#333">review · ผู้ทำ + ผู้ตรวจคนละ CLI</text>
+<rect x="844" y="716" width="24" height="24" rx="6" fill="#475569"/><text x="856" y="734" font-size="14" text-anchor="middle">⚖️</text><text x="876" y="733" font-size="16" fill="#333">debate · Claude vs Codex + ผู้ตัดสิน</text>
+<text x="40" y="801" font-size="17" fill="#e8590c" font-weight="700">━ สายวิกฤต: B01 → B03 → B04 → B08 → B10 → B11 (ยาว 8.7M tok)</text>
+<text x="2430" y="801" font-size="16" text-anchor="end" fill="#555">🔒 = exclusive (รันคนเดียว) · แถบสีซ้ายกล่อง = สกิล · กรอบส้ม = บนสายวิกฤต</text>
+</svg>
