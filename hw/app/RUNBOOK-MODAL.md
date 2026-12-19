@@ -39,6 +39,12 @@ modal volume ls hw-data
 
 ตรวจว่ามี `manifest.csv` ที่มีเฉพาะ `id,sha256` ใน hidden directory ก่อนเริ่ม; ห้ามคัดลอกภาพ hidden ออกจาก volume หรือแสดงภาพเหล่านั้นบนเครื่องผู้รัน. `hw-results` ถูกสร้างโดย session เองและใช้เก็บสำเนาผล
 
+Playwright storage state ของ modal.com สำหรับแผงหน้า Apps และวิดีโอ backcheck: ล็อกอินเองหนึ่งครั้งบนเครื่องที่มีหน้าจอ (ใน container ไม่มี) แล้วปิดหน้าต่างเพื่อบันทึก จากนั้นคัดลอกไฟล์ไปไว้ที่ `/workspace/secrets/modal_state.json` ซึ่งอยู่นอก repo (หรือกำหนด `MODAL_STATE`) ห้าม commit และห้ามคัดลอกขึ้น Modal:
+
+```bash
+npx -y playwright codegen --channel=msedge --save-storage=modal_state.json https://modal.com/login   # รันนอก repo
+```
+
 ## 2. เริ่ม session หนึ่งครั้ง
 
 รันจาก `app/`; อย่าสั่ง `modal deploy` หรือ `modal serve`:
@@ -68,7 +74,7 @@ NONCE=l278muwx838i TAG=hw-24a-l278mu METRICS_URL="$METRICS_URL" \
   node dashboard/dashboard_server.mjs
 ```
 
-เปิด `http://127.0.0.1:3499` และ Apps ใน Modal Dashboard แยกอีกแท็บ. จับ timelapse ทุก 20 วินาทีด้วย `dashboard/capture_timelapse.mjs` (ภาพ dashboard 1280×720 · เก็บภาพหน้า Apps ของ Modal ให้แผง 1) ซึ่ง POST แต่ละเฟรมเข้า session ทันที และส่งเฉพาะตอนที่ `GET /metrics` บอก phase ตรงกับ `PHASE`. `storageState` ของ Modal เก็บนอก repo ที่ `../secrets/modal_state.json` (หรือกำหนด `MODAL_STATE`):
+เปิด `http://127.0.0.1:3499` และ Apps ใน Modal Dashboard แยกอีกแท็บ. จับ timelapse ทุก 20 วินาทีด้วย `dashboard/capture_timelapse.mjs` (ภาพ dashboard 1280×720 · เก็บภาพหน้า Apps ของ Modal ให้แผง 1) ซึ่ง POST แต่ละเฟรมเข้า session ทันที และส่งเฉพาะตอนที่ `GET /metrics` บอก phase ตรงกับ `PHASE`. `storageState` ของ Modal เก็บนอก repo ที่ `/workspace/secrets/modal_state.json` (หรือกำหนด `MODAL_STATE`; วิธีสร้างอยู่ท้ายหัวข้อ 1):
 
 ```bash
 PHASE=train METRICS_URL="$METRICS_URL" CONTROL_TOKEN="$CONTROL_TOKEN" STOP_WHEN_PHASE_ENDS=1 \

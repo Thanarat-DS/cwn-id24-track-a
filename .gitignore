@@ -10,6 +10,8 @@ id_ed25519*
 vast_api_key
 .modal.toml
 *vast_state*.json
+*modal_state*.json
+secrets/
 
 # --- ชุดวัดผลลับ: commit ได้เฉพาะ results/quality/manifest.csv ---
 hidden_eval/

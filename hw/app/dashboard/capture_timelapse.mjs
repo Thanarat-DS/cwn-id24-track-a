@@ -15,7 +15,7 @@
  *   PHASE=train METRICS_URL=https://<tunnel-9000> CONTROL_TOKEN=<token> \
  *     node dashboard/capture_timelapse.mjs
  * Optional: START_INDEX (default 1 · duplicates are skipped by bumping the index), MAX_FRAMES (180),
- *   DASHBOARD_URL (http://127.0.0.1:3499), MODAL_STATE (../secrets/modal_state.json),
+ *   DASHBOARD_URL (http://127.0.0.1:3499), MODAL_STATE (secrets/modal_state.json beside the repo),
  *   MODAL_APPS_URL (https://modal.com/apps), STOP_WHEN_PHASE_ENDS=1 (exit when the phase moves on).
  */
 import { chromium } from "playwright";

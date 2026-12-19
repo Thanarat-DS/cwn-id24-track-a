@@ -12,7 +12,7 @@
  *
  * Usage (from app/):
  *   NONCE=l278muwx838i node dashboard/record_modal_backcheck.mjs
- * Optional: MODAL_STATE (../secrets/modal_state.json, outside the repo), MODAL_USAGE_URL,
+ * Optional: MODAL_STATE (secrets/modal_state.json beside the repo, outside the repo), MODAL_USAGE_URL,
  *   MODAL_APPS_URL, OUT_MP4 (app/.evidence_tools/modal_backcheck.mp4), DWELL_MS (20000 per page).
  */
 import { chromium } from "playwright";
