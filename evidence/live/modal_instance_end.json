@@ -1,0 +1,23 @@
+{
+  "platform": "modal",
+  "kind": "end",
+  "app_name": "hw-24a-l278mu",
+  "label": "hw-24a-l278mu",
+  "instance_id": "ta-01MA6ACGX8N6VQH6G4G6BQCMPR",
+  "instance_id_source": "MODAL_TASK_ID",
+  "gpu_request": "L4:2",
+  "run_id": "run-20261219T045328Z",
+  "utc": "2026-12-19T06:28:17.945Z",
+  "gpus": [
+    "GPU 0: NVIDIA L4 (UUID: GPU-72fed148-aa43-2551-e89a-6dea0d507e5c)",
+    "GPU 1: NVIDIA L4 (UUID: GPU-215e4509-d913-91b3-e0f3-7c548c0b5285)"
+  ],
+  "modal_env": {
+    "MODAL_TASK_ID": "ta-01MA6ACGX8N6VQH6G4G6BQCMPR",
+    "MODAL_REGION": "us-east",
+    "MODAL_CLOUD_PROVIDER": "CLOUD_PROVIDER_GCP",
+    "MODAL_ENVIRONMENT": "main",
+    "MODAL_IMAGE_ID": "im-eu5tKyX9zRM3B3Xp6dhWTV"
+  },
+  "function_call_id": "fc-01MA6ABNSVFMKY898MERNV06CX"
+}
