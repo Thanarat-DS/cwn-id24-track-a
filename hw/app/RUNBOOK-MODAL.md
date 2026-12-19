@@ -182,13 +182,13 @@ modal app list
 
 ยืนยันว่าไม่มี app/function ของ run เหลือทำงาน; บันทึกผลหน้า Apps เป็น `evidence/live/modal_apps_empty.txt` พร้อม UTC time แทน `instances_empty.txt`. ห้ามหยุด app ก่อน session จบ เพราะจะตัด recorder และ final push
 
-ใน Modal Dashboard เปิด Usage, เลือกช่วงเวลา run และ export รายการ usage/billing เป็น CSV เก็บต้นฉบับใน `evidence/live/modal_usage.csv`. เขียน `results/cost.md` โดยระบุ app/tag, `MODAL_TASK_ID`, GPU `L4:2`, UTC start/end, อัตราที่แสดงใน Usage, GPU compute, storage/volume และยอดรวม USD (แยกรายการอื่นที่เกี่ยวข้อง); อ้างอิงแถวและช่วงเวลาจาก export จริง ห้ามประมาณตัวเลข. บันทึกภาพหน้า Usage โดยปิดข้อมูลบัญชีที่ไม่เกี่ยวข้อง
+ดึงรายการค่าใช้จ่ายด้วย `modal billing report --for today -r h --show-resources --csv` แล้วเก็บหัวตารางกับแถวที่ `Object ID` เป็นแอปของ run นี้ลง `evidence/live/modal_usage.csv` (workspace ใช้ร่วมกับคนอื่น จึงไม่เก็บแถวของแอปอื่น · ตัวเลขชุดเดียวกับแท็บ Usage ของแอป). เขียน `results/cost.md` โดยระบุ app/tag, `MODAL_TASK_ID`, GPU `L4:2`, UTC start/end, อัตราที่แสดงใน Usage, GPU compute, storage/volume และยอดรวม USD (แยกรายการอื่นที่เกี่ยวข้อง); อ้างอิงแถวและช่วงเวลาจาก export จริง ห้ามประมาณตัวเลข. บันทึกภาพหน้า Usage โดยปิดข้อมูลบัญชีที่ไม่เกี่ยวข้อง
 
 หลังปิด app และ export usage แล้ว บันทึกภาพ backcheck ต่อเนื่อง ≤60 วินาทีให้เห็น Usage ของ app/run และ Apps ที่ไม่มี session ทำงาน พร้อม UTC clock และ nonce `l278muwx838i` ด้วย `dashboard/record_modal_backcheck.mjs` (ผลอยู่ที่ `.evidence_tools/modal_backcheck.mp4` แล้วนำไปไว้ที่ `evidence/live/modal_backcheck.mp4`):
 
 ```bash
 node dashboard/record_modal_backcheck.mjs --help
-NONCE=l278muwx838i node dashboard/record_modal_backcheck.mjs
+MODAL_APP_ID=ap-... node dashboard/record_modal_backcheck.mjs
 ```
 
 ## ตารางเทียบหลักฐาน Vast.ai → Modal
@@ -198,7 +198,7 @@ NONCE=l278muwx838i node dashboard/record_modal_backcheck.mjs
 | `vast_instance_start.json` | `evidence/live/modal_instance_start.json` | สร้างโดย session; ระบุ app, `MODAL_TASK_ID`, GPU และเวลาเริ่ม |
 | `vast_instance_end.json` | `evidence/live/modal_instance_end.json` | สร้างระหว่าง teardown; อย่าแก้หลัง recorder hash |
 | หน้า Instances / `instances_empty.txt` | หน้า Apps / `evidence/live/modal_apps_empty.txt` | ยืนยัน app/function หยุดแล้ว; ไม่มี Vast instance id |
-| `vast_billing.csv` | `evidence/live/modal_usage.csv` | Export จาก Modal Usage; ใช้แถวและช่วงเวลา run |
+| `vast_billing.csv` | `evidence/live/modal_usage.csv` | `modal billing report` เฉพาะแถวของแอป |
 | `results/cost.md` (อ้าง billing) | `results/cost.md` (อ้าง Modal Usage) | ต้นทุนตามรายการจริง รวม compute และ storage ที่แสดง |
 | `vast_backcheck.mp4` | `evidence/live/modal_backcheck.mp4` | Usage + Apps ว่าง, UTC clock และ nonce; สร้างหลังหยุด app |
 | phase file `~/hw/PHASE` | `/root/hw/PHASE` (`common.PHASE_FILE`) | session เขียน phase และส่ง path เดียวกันให้ recorder `--phase-file` และ train_yolo `--phase-file` |
