@@ -38,7 +38,13 @@ const t0 = Date.now(), say = (m) => console.log(`${((Date.now() - t0) / 1000).to
 let browser;
 try {
   const dir = opt("dir") || tmp;
-  if (!opt("dir")) await Promise.all(ids.map((id) => promisify(execFile)("modal", ["volume", "get", "hw-data", `${remote}/${id}${ext}`, path.join(tmp, id + ext)])));
+  if (!opt("dir")) for (const id of ids) {
+    // One file at a time: Modal limits how often a volume may be listed, so a refused fetch is tried again after a pause.
+    for (let n = 1; ; n++) {
+      try { await promisify(execFile)("modal", ["volume", "get", "--force", "hw-data", `${remote}/${id}${ext}`, path.join(tmp, id + ext)]); break; }
+      catch (e) { if (n === 6 || !/rate limit/i.test(String(e.stderr))) throw e; await new Promise((r) => setTimeout(r, n * 3000)); }
+    }
+  }
   const files = ids.map((id) => path.join(dir, id + ext));
   for (const f of files) if (!fs.statSync(f).size) throw new Error(`${path.basename(f)} is empty`);
   say("10 items ready");

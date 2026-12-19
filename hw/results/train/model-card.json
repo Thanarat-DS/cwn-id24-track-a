@@ -1,0 +1,21 @@
+{
+  "tag": "hw-24a-l278mu",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 2240.94,
+  "best_epoch": 34,
+  "baseline_epoch": 3,
+  "conf_threshold": 0.37,
+  "image_size": 960,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "5b7247e1055cf704ce5c8cd63411724b088fc7e55d9883d583e22f03444d59e0",
+      "bytes": 19192282
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "fb034eef048d4c6e908c167c1a0f494c3623a0b97b6ba3bb2a7847c6de3850b9",
+      "bytes": 19215182
+    }
+  ]
+}

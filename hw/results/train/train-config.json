@@ -1,0 +1,51 @@
+{
+  "tag": "hw-24a-l278mu",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 1494100040,
+  "epochs": 45,
+  "epochs_planned": 45,
+  "epochs_replanned": null,
+  "batch_size": 16,
+  "batch": 16,
+  "nbs": 16,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0015,
+  "image_size": 960,
+  "imgsz": 960,
+  "patience": 15,
+  "close_mosaic": 10,
+  "gpus": 1,
+  "device": "0",
+  "data": "/root/hw/results/train/data.yaml",
+  "conf_threshold": 0.37,
+  "conf_selection": {
+    "split": "validation",
+    "images": 486,
+    "metric": "status_agreement (ai/common/status_rules.py)",
+    "score": "mean status_agreement over conf \u00b10.02",
+    "grid": "0.10,0.90,0.01",
+    "raw_min_conf": 0.1,
+    "status_agreement": 96.3,
+    "S": 96.26,
+    "wape_total": 0.0455,
+    "candidates": [
+      "best.pt",
+      "last.pt"
+    ],
+    "applies_to": [
+      "best.pt",
+      "baseline.pt"
+    ]
+  },
+  "selected_checkpoint": "best.pt (epoch 34)",
+  "baseline": {
+    "file": "baseline.pt",
+    "epoch": 3,
+    "conf_threshold": 0.37,
+    "imgsz": 960
+  },
+  "stop_reason": null,
+  "t0_utc": "2026-12-19T05:09:40.711Z",
+  "t0_source": "t0"
+}

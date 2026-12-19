@@ -31,10 +31,10 @@ const opt = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(
 const name = opt("name", "gpu-load"), seconds = Number(opt("seconds", 20));
 const file = (ext) => path.join(TOOLS, `${name}.${ext}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const SIZE = { width: 960, height: 600 };
+const SIZE = { width: 960, height: 600 }, VIEW = { width: 1360, height: 850 }; // the 8 upstream rows and the build-stamp fit in VIEW
 
 async function login(browser, username, extra = {}) {
-  const context = await browser.newContext({ viewport: SIZE, locale: "th-TH", ...extra });
+  const context = await browser.newContext({ viewport: VIEW, locale: "th-TH", ...extra });
   const res = await context.request.post(`${BASE}/api/auth/login`, { data: { username, password: "Hw-test-pass" } });
   if (!res.ok()) throw new Error(`login ${username}: HTTP ${res.status()}`);
   return context;

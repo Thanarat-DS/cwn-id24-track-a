@@ -1,0 +1,14 @@
+train: train/images
+val: valid/images
+nc: 3
+names:
+- coca-cola
+- fanta
+- sprite
+roboflow:
+  workspace: roboflow-100
+  project: soda-bottles
+  version: 4
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/roboflow-100/soda-bottles/dataset/4
+path: /root/datasets/soda-bottles-4
