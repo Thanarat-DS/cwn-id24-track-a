@@ -95,6 +95,7 @@ await dashPage.goto(DASHBOARD_URL, { waitUntil: "domcontentloaded", timeout: 15_
 
 let sent = 0;
 let seenPhase = false;
+let silent = 0; // checks in a row without an answer from /metrics
 while (sent < MAX_FRAMES) {
   const t0 = Date.now();
   try {
@@ -110,6 +111,12 @@ while (sent < MAX_FRAMES) {
     phase = await currentPhase();
   } catch (err) {
     console.warn("[timelapse] metrics warn:", err.message);
+  }
+  silent = phase ? 0 : silent + 1;
+  if (silent >= 15) { // the session is gone: stop instead of waiting for ever (about 5 min)
+    console.error("[timelapse] no metrics for 15 checks · stopping");
+    process.exitCode = 1;
+    break;
   }
   if (phase === PHASE) {
     seenPhase = true;
