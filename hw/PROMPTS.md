@@ -289,4 +289,28 @@ D1, D2, D4 และ D5 ทำในเซสชัน Claude Code เดีย�
 
 ## Phase M · C · E
 
-ยังไม่ได้รัน จะเติมพรอมต์และคำสั่งที่ใช้จริงหลังรันเครื่อง GPU `hw-24a-l278mu` ขั้นตอนที่เตรียมไว้อยู่ใน [`app/RUNBOOK-MODAL.md`](app/RUNBOOK-MODAL.md)
+รันจริง 1 ครั้งบน Modal เมื่อ 19 ธ.ค. 2569 เวลา 11:50–13:28 น. (แอป `ap-BgUxsxIAYSL7sruVU6yA1G` · 2 × NVIDIA L4) ขั้นตอนทั้งหมดอยู่ใน [`app/RUNBOOK-MODAL.md`](app/RUNBOOK-MODAL.md)
+
+### ข้อความของผู้สอบถึง Claude Code
+
+| เรื่อง | ข้อความที่พิมพ์จริง |
+|---|---|
+| อนุมัติให้เช่าเครื่องและรัน | เตรียมให้แล้ว อนุมัติ รันแทร็ก A แล้วต่อ B เลย |
+| ยืนยันบัตรและการช่วยเปิดหน้า Billing | ผูกบัตรไว้ · ได้ |
+| ยืนยันรุ่น GPU ของแทร็ก B และให้ทำต่อ | ใช้ L40S ตามแผนเลย ทำต่อได้เลย |
+| ผลตรวจภาพด้วยตา (M4b) | ส่งรายการ 10 ภาพพร้อมจำนวนขวดที่นับเองและสาเหตุ ใช้ 5 ภาพที่สถานะผิดใน [`COMPARE.md`](results/train/COMPARE.md) ข้อ 5 |
+
+### คำสั่งที่รันจริง
+
+| ขั้น | คำสั่ง | ผล |
+|---|---|---|
+| M1–M4a · C2–C4 | `modal run --detach ai/modal/session.py --gate-timeout-min 60` | ทำทุกขั้นในเครื่องเดียวต่อเนื่อง · `failures: none` |
+| M2 timelapse | `node dashboard/dashboard_server.mjs` และ `node dashboard/capture_timelapse.mjs` ทุก 20 วินาที | 114 ภาพช่วงเทรน · 16 ภาพช่วงวัดผล |
+| C1 | `node dashboard/run_c1.mjs --manifest <manifest.csv> --e2e ../results/deploy/E2E.md --gif ../evidence/gif/gpu-e2e.gif` | `C1 OK` · [E2E.md](results/deploy/E2E.md) |
+| ปล่อยขั้นถัดไป | `curl -X POST -H "X-Control-Token: …" "$METRICS_URL/advance?gate=c1"` (และ `c3`) | `{"ok": true}` |
+| C3 ฉาก GPU | `node dashboard/record_gpu_scene.mjs record --name gpu-load --seconds 27 --feed 4` แล้ว `cut --from 5 --seconds 20` | [gpu-load.gif](evidence/gif/gpu-load.gif) |
+| M4b | ผู้สอบดูภาพที่ความมั่นใจของโมเดลต่ำสุด 16 ภาพบนเครื่องตัวเองและนับขวดเอง แล้วส่งด้วย `curl --data-binary @hidden_notes.md "$METRICS_URL/notes"` ก่อน `teardown` | [COMPARE.md](results/train/COMPARE.md) ข้อ 5 |
+| C4 ฉาก GPU | `node dashboard/record_gpu_scene.mjs record --name gpu-failover --seconds 110 --advance c4` แล้ว `cut --from 25 --seconds 20 --timeline …` | [gpu-failover.gif](evidence/gif/gpu-failover.gif) |
+| E1 | `modal volume get hw-results …` · `modal app list` · `modal billing report --for today -r h --show-resources --csv` · `node dashboard/record_modal_backcheck.mjs` | [cost.md](results/cost.md) และไฟล์ปิดงานบน `evidence-live` |
+
+`SERVING.md` (C5) และ `DELIVERY.md` (E3) เขียนโดย Claude Code จากไฟล์ผลดิบใน `results/` และ `test/`
