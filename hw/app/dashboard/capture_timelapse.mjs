@@ -100,6 +100,9 @@ while (sent < MAX_FRAMES) {
   const t0 = Date.now();
   try {
     await modalPage.reload({ waitUntil: "domcontentloaded", timeout: 15_000 }).catch(() => {});
+    // The list arrives after the page: wait for this app's name (or the end of the list), not for the grey placeholders.
+    await modalPage.waitForFunction((tag) => document.body.innerText.includes(tag) || /Nothing more to load/.test(document.body.innerText),
+      process.env.TAG || "hw-24a-l278mu", { timeout: 10_000 }).catch(() => console.warn("[timelapse] the Modal app list did not load in 10 s"));
     await blurSensitiveText(modalPage);
     await modalPage.screenshot({ path: MODAL_SHOT_PATH, type: "jpeg", quality: 65 });
   } catch (err) {
