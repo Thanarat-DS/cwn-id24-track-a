@@ -153,7 +153,7 @@ async function refresh() {
   const gHtml = (m.gpus || []).map(g => {
     const mp = g.mem_total ? Math.round((g.mem_used / g.mem_total) * 100) : 0;
     return '<div class="gpu-card">' +
-      '<div><strong>GPU ' + g.index + '</strong> · ' + g.name + ' · ' + g.temp + '°C · ' + g.power + 'W</div>' +
+      '<div><strong>GPU ' + g.index + '</strong>' + (g.name ? ' · ' + g.name : '') + ' · ' + g.temp + '°C · ' + g.power + 'W</div>' +
       '<div style="margin-top:4px;">Util: ' + g.util + '%<div class="bar-bg"><div class="bar-fill" style="width:' + g.util + '%"></div></div></div>' +
       '<div style="margin-top:4px;">VRAM: ' + g.mem_used + ' / ' + g.mem_total + ' MB (' + mp + '%)<div class="bar-bg"><div class="bar-fill bar-mem" style="width:' + mp + '%"></div></div></div>' +
       '</div>';

@@ -26,6 +26,20 @@ github.com/Thanarat-DS/cwn-id24-track-b
 
 ---
 
+## ผลจากการรันจริงบน GPU (19 ธ.ค. 2569)
+
+รันครั้งเดียวต่อเนื่องบน Modal `L4:2` · tag `hw-24a-l278mu` · รายละเอียดใน [`hw/DELIVERY.md`](hw/DELIVERY.md)
+
+| เรื่อง | ผล | หลักฐาน |
+|---|---|---|
+| สถานะตรงบน validation 486 ภาพ | **96.3%** (Baseline 59.5%) | [COMPARE](hw/results/train/COMPARE.md) |
+| ชุดวัดผลลับ 200 ภาพ | ตอบครบ ไม่มี error | [predictions.jsonl](hw/results/quality/predictions.jsonl) |
+| ความจุภายใต้ SLO | **96 คนพร้อมกัน** บน 2 GPU | [SERVING](hw/results/serving/SERVING.md) |
+| Failover | หยุด GPU 1 กลางทาง ไม่มี error | [SERVING](hw/results/serving/SERVING.md#failover) |
+| ค่าเครื่อง | $3.37 | [cost](hw/results/cost.md) |
+
+---
+
 ## 1. โครงสร้างโฟลเดอร์
 
 ```text
@@ -50,7 +64,7 @@ cwn-id24-track-a/
     ├── test/                    # Charter · Test Plan · Test Report · Bug Hunt · ชุดทดสอบ Playwright (e2e/)
     ├── evidence/gif/            # GIF 1 ไฟล์ต่อ 1 Test Case
     ├── plan/ · agent-team/      # แผน DAG และบันทึกการทำงานของทีม AI
-    └── results/                 # โฟลเดอร์เก็บผลหลังรันบน GPU ตอน T0
+    └── results/                 # ผลเทรน คุณภาพ Serving และค่าใช้จ่ายจากการรันจริง
 ```
 
 ---
@@ -156,6 +170,6 @@ modal run --detach ai/modal/session.py --gate-timeout-min 60
 | เว็บ + สคริปต์ฝั่ง GPU | [`hw/app/`](hw/app/) |
 | ผลเทรน คุณภาพ และ Serving | [`hw/results/`](hw/results/) |
 | การทดสอบ (ระยะ D) | [`hw/test/`](hw/test/) |
-| รายงานส่งมอบ | `hw/DELIVERY.md` |
+| รายงานส่งมอบ | [`hw/DELIVERY.md`](hw/DELIVERY.md) |
 
 หลักฐานสดอยู่บน branch `evidence-live` · weights อยู่ใน Release `hw-final`
