@@ -86,7 +86,6 @@ export default function LoginPage() {
             )}
             <button data-testid="login-submit" type="submit" className="go" disabled={loading}>
               <span>{loading ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}</span>
-              <span className="arr">→</span>
             </button>
           </form>
 

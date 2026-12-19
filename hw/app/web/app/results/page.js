@@ -125,10 +125,10 @@ const CFG = CONFIG[PID];
 const RULE_KEYS = ["R1", "R2", "R3", "R4"];
 const LEVEL_COLOR = { WARN: "var(--warn)", ALERT: "var(--red)", INVALID: "var(--muted)" };
 const BOX_COLORS = {
-  car: "#111111", bus: "#c98a12", truck: "#ee3b3b",
-  RBC: "#ee3b3b", WBC: "#111111", Platelets: "#c98a12", rbc: "#ee3b3b", wbc: "#111111", plt: "#c98a12",
-  person: "#111111", Person: "#111111", no_hardhat: "#ee3b3b", "NO-Hardhat": "#ee3b3b", no_mask: "#c98a12", "NO-Mask": "#c98a12", no_vest: "#ee3b3b", "NO-Safety Vest": "#ee3b3b",
-  cola: "#ee3b3b", fanta: "#c98a12", sprite: "#111111",
+  car: "#2563eb", bus: "#d97706", truck: "#dc2626",
+  RBC: "#dc2626", WBC: "#2563eb", Platelets: "#d97706", rbc: "#dc2626", wbc: "#2563eb", plt: "#d97706",
+  person: "#2563eb", Person: "#2563eb", no_hardhat: "#dc2626", "NO-Hardhat": "#dc2626", no_mask: "#d97706", "NO-Mask": "#d97706", no_vest: "#dc2626", "NO-Safety Vest": "#dc2626",
+  cola: "#dc2626", fanta: "#d97706", sprite: "#2563eb",
 };
 
 function viewOf(it) {
@@ -162,14 +162,14 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false }) {
         <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
           {visibleBoxes.map((b, idx) => {
             const [x1, y1, x2, y2] = b.xyxy || [0, 0, 0, 0];
-            const color = BOX_COLORS[b.cls] || "#ee3b3b";
+            const color = BOX_COLORS[b.cls] || "#dc2626";
             return (
               <g key={idx}>
                 <rect x={x1} y={y1} width={Math.max(1, x2 - x1)} height={Math.max(1, y2 - y1)} fill="none" stroke={color} strokeWidth={showLabels ? 3 : 6} />
                 {showLabels && (
                   <>
                     <rect x={x1} y={Math.max(0, y1 - 18)} width={Math.min(w - x1, 90)} height={18} fill={color} fillOpacity="0.9" />
-                    <text x={x1 + 4} y={Math.max(13, y1 - 4)} fill="#fff" fontSize="12" fontWeight="600" fontFamily="Inter, sans-serif">
+                    <text x={x1 + 4} y={Math.max(13, y1 - 4)} fill="#fff" fontSize="12" fontWeight="600" fontFamily="Noto Sans, sans-serif">
                       {b.cls} {b.conf != null ? b.conf.toFixed(2) : ""}
                     </text>
                   </>
@@ -180,82 +180,6 @@ function AnnotatedImage({ item, maxWidth = 52, showLabels = false }) {
         </svg>
       )}
     </div>
-  );
-}
-
-function SemiGauge({ value, red }) {
-  const pctNum = value === "NA" ? 0 : Number(value);
-  const cx = 120, cy = 120, R = 96;
-  const arc = (r) => `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
-  const ticks = [];
-  for (let i = 0; i <= 60; i++) {
-    const a = Math.PI * (1 - i / 60);
-    const c = Math.cos(a), s = Math.sin(a);
-    ticks.push(
-      <line key={i} x1={cx + c * 112} y1={cy - s * 112} x2={cx + c * (i % 5 ? 106 : 102)} y2={cy - s * (i % 5 ? 106 : 102)} stroke={i % 5 ? "#c8c8c4" : "#888"} strokeWidth="1" />
-    );
-  }
-  return (
-    <div style={{ flex: 1, position: "relative" }}>
-      <svg className="gauge" viewBox="0 0 240 130">
-        {ticks}
-        <path d={arc(R - 12)} fill="none" stroke="var(--grey)" strokeWidth="22" />
-        <path className="arc" d={arc(R - 12)} fill="none" stroke={red ? "var(--red)" : "var(--ink)"} strokeWidth="22" pathLength="100" strokeDasharray={`${pctNum} 100`} />
-      </svg>
-      <div className="g-val" style={{ color: red ? "var(--red)" : undefined }}>
-        <b>{value}</b>
-        {value !== "NA" && <span>%</span>}
-      </div>
-    </div>
-  );
-}
-
-function LollipopChart({ counts }) {
-  const keys = Object.keys(counts);
-  const vals = keys.map((k) => counts[k] || 0);
-  const max = Math.max(...vals, 1);
-  const total = vals.reduce((a, b) => a + b, 0);
-  const avg = keys.length ? total / keys.length : 0;
-  const topIdx = vals.indexOf(Math.max(...vals));
-  const topKey = keys[topIdx] || "—";
-  const W = 400, H = 170, base = 140;
-  const h = (v) => (v / max) * 100;
-  const gap = W / Math.max(keys.length, 1);
-
-  return (
-    <svg className="lolli" viewBox="0 0 400 170" preserveAspectRatio="none">
-      <line x1="0" y1={base - h(avg)} x2={W} y2={base - h(avg)} stroke="#999" strokeDasharray="3 4" strokeWidth="1" />
-      <rect x="0" y={base - h(avg) - 9} width="64" height="18" rx="4" fill="#111" />
-      <text x="32" y={base - h(avg) + 4} fontSize="10" fill="#fff" textAnchor="middle" fontFamily="Inter">
-        เฉลี่ย {avg.toFixed(1)}
-      </text>
-      {keys.map((k, i) => {
-        const x = gap * i + gap / 2;
-        const isTop = k === topKey && vals[i] > 0;
-        const y = base - h(vals[i]);
-        return (
-          <g key={k}>
-            <line x1={x} y1={y} x2={x} y2={base} stroke={isTop ? "var(--red)" : "#555"} strokeWidth={isTop ? 2 : 1.4} />
-            {isTop ? (
-              <g>
-                <circle cx={x} cy={y} r="9" fill="var(--red)" />
-                <text x={x} y={y + 3.5} fontSize="9.5" fill="#fff" textAnchor="middle" fontFamily="Inter" fontWeight="600">
-                  {vals[i]}
-                </text>
-              </g>
-            ) : (
-              <circle cx={x} cy={y} r="3.5" fill="#555" />
-            )}
-            <text x={x} y={H - 16} fontSize="10" fill="#8c8c8c" textAnchor="middle" fontFamily="Inter">
-              {k}
-            </text>
-            <text x={x} y={H - 3} fontSize="10" fill="#111" textAnchor="middle" fontFamily="Inter">
-              {vals[i]}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
   );
 }
 
@@ -292,10 +216,10 @@ const clip = (s, max) => {
 
 const PORTRAIT_PIDS = new Set([3, 4, 8]);
 const LEGEND_BY_PID = {
-  1: [["car", "#111111"], ["bus", "#c98a12"], ["truck", "#ee3b3b"]],
-  7: [["person", "#111111"], ["NO-Hardhat", "#ee3b3b"], ["NO-Mask", "#c98a12"], ["NO-Vest", "#ee3b3b"]],
-  9: [["RBC", "#ee3b3b"], ["WBC", "#111111"], ["Platelets", "#c98a12"]],
-  10: [["cola", "#ee3b3b"], ["fanta", "#c98a12"], ["sprite", "#111111"]],
+  1: [["car", "#2563eb"], ["bus", "#d97706"], ["truck", "#dc2626"]],
+  7: [["person", "#2563eb"], ["NO-Hardhat", "#dc2626"], ["NO-Mask", "#d97706"], ["NO-Vest", "#dc2626"]],
+  9: [["RBC", "#dc2626"], ["WBC", "#2563eb"], ["Platelets", "#d97706"]],
+  10: [["cola", "#dc2626"], ["fanta", "#d97706"], ["sprite", "#2563eb"]],
 };
 
 function CardInsights({ it }) {
@@ -563,7 +487,7 @@ export default function ResultsPage() {
 
   const statusRows = [
     ["OK", "ปกติ", "var(--ink)"],
-    ["WARN", "ต้องดู", "#c98a12"],
+    ["WARN", "ต้องดู", "#d97706"],
     ["ALERT", "จัดการทันที", "var(--red)"],
     ["INVALID", "ไม่ผ่านเงื่อนไข", "var(--muted)"],
     ["PENDING", "กำลังประมวลผล", "var(--red)"],
@@ -635,7 +559,6 @@ export default function ResultsPage() {
               <button
                 type="button"
                 className="pill"
-                style={{ background: "var(--red)" }}
                 disabled={quickSending}
                 onClick={() => quickRef.current?.click()}
               >
@@ -656,17 +579,16 @@ export default function ResultsPage() {
 
       {items.length > doneItems.length && (
         <div className="proc-banner">
-          <span className="proc-dot" />
           <div style={{ fontSize: 13.5 }}>
             <b>กำลังประมวลผลด้วย AI…</b>{" "}
-            <span style={{ color: "#bbb", fontSize: 12.5 }}>
+            <span style={{ color: "var(--muted)", fontSize: 12.5 }}>
               เสร็จแล้ว {doneItems.length} / {items.length} รายการ (เหลือ {items.length - doneItems.length})
             </span>
           </div>
           <div className="proc-bar">
             <i style={{ width: `${Math.max(8, Math.round((doneItems.length / Math.max(items.length, 1)) * 100))}%` }} />
           </div>
-          <span style={{ fontFamily: "var(--mono)", fontSize: 12, color: "#ff8d8d" }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>
             {Math.round((doneItems.length / Math.max(items.length, 1)) * 100)}%
           </span>
         </div>
@@ -720,13 +642,6 @@ export default function ResultsPage() {
                       <>
                         <div className={`rc-media ${PORTRAIT_PIDS.has(PID) ? "portrait" : "wide"}`} onClick={() => setDetailItem(it.id)} title="คลิกเพื่อขยายดูรายละเอียด">
                           <AnnotatedImage item={it} maxWidth="100%" showLabels={false} />
-                          {isProc && (
-                          <div className="rc-mark-layer">
-                            <div className="rc-mbox m1" data-lbl="MARK 01 · DETECT" />
-                            <div className="rc-mbox m2" data-lbl="MARK 02 · ANALYZE" />
-                            <div className="rc-mbox m3" data-lbl="MARK 03 · VERIFY" />
-                          </div>
-                        )}
                         <span className="rc-seq">#{it.seq != null ? String(it.seq).padStart(2, "0") : "—"}</span>
                           <span className="rc-st">
                             <span className={`st ${it.status}`}>{it.status}</span>

@@ -88,7 +88,7 @@ export default function ReportPage() {
                 <td>{r.error}</td>
                 <td>
                   <strong>{r.ok_rate}</strong>
-                  {r.alert_color === "red" && <span style={{ color: "#fca5a5", marginLeft: 8 }}>RED</span>}
+                  {r.alert_color === "red" && <span style={{ color: "var(--red)", marginLeft: 8 }}>RED</span>}
                 </td>
               </tr>
             ))}

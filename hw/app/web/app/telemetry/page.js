@@ -54,7 +54,7 @@ export default function TelemetryPage() {
                 data-state={u.state}
                 data-count={String(u.count)}
               >
-                <td style={{ fontFamily: "monospace" }}>{u.upstream}</td>
+                <td style={{ fontWeight: 500 }}>{u.upstream}</td>
                 <td>
                   <span className={`badge ${u.state === "up" ? "badge-OK" : "badge-ALERT"}`}>
                     {u.state}
