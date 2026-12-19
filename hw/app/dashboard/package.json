@@ -1,0 +1,5 @@
+{
+  "name": "coolercheck-dashboard",
+  "private": true,
+  "dependencies": { "playwright": "^1.57.0" }
+}

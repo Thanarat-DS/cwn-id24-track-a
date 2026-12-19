@@ -1,0 +1,48 @@
+$ playwright-cli fill [data-testid=login-username] staff1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+
+### CH-1.1 เลือก 20 รูป แล้วเลือกเพิ่มอีก 11 รูป กดส่ง
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a8_f8_s8_01.jpg a8_f8_s8_02.jpg a8_f8_s8_03.jpg a8_f8_s8_04.jpg a8_f8_s8_05.jpg a8_f8_s8_06.jpg a8_f8_s8_07.jpg a8_f8_s8_08.jpg a8_f8_s8_09.jpg a8_f8_s8_10.jpg a8_f8_s8_11.jpg a8_f8_s8_12.jpg a8_f8_s8_13.jpg a8_f8_s8_14.jpg a8_f8_s8_15.jpg a8_f8_s8_16.jpg a8_f8_s8_17.jpg a8_f8_s8_18.jpg a8_f8_s8_19.jpg a8_f8_s8_20.jpg
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a8_f8_s8_21.jpg a8_f8_s8_22.jpg a8_f8_s8_23.jpg a8_f8_s8_24.jpg a8_f8_s8_25.jpg a8_f8_s8_26.jpg a8_f8_s8_27.jpg a8_f8_s8_28.jpg a8_f8_s8_29.jpg a8_f8_s8_30.jpg a8_f8_s8_31.jpg
+$ playwright-cli click [data-testid=submit-send]
+- Console: 1 errors, 0 warnings
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=override-error]")].map(e=>e.innerText).join(" ") || "(ไม่มีข้อความผิดพลาด)""
+"ขนาดชุดต้องอยู่ระหว่าง 1–30 รายการ (G1)"
+0 รายการ {}
+
+### CH-1.2 เลือก 6 รูป แล้วติ๊กด่วน แล้วเอาติ๊กออก
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a8_f8_s8_01.jpg a8_f8_s8_02.jpg a8_f8_s8_03.jpg a8_f8_s8_04.jpg a8_f8_s8_05.jpg a8_f8_s8_06.jpg
+$ playwright-cli check [data-testid=submit-urgent]
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=override-error]")].map(e=>e.innerText).join(" ") || "(ไม่มีข้อความผิดพลาด)""
+"งานด่วนส่งได้ไม่เกิน 5 รูป"
+$ playwright-cli uncheck [data-testid=submit-urgent]
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=override-error]")].map(e=>e.innerText).join(" ") || "(ไม่มีข้อความผิดพลาด)""
+"(ไม่มีข้อความผิดพลาด)"
+$ playwright-cli click [data-testid=submit-send]
+6 รายการ {'OK': 6}
+
+### CH-1.3 ไฟล์ชื่อเดียวกัน 2 ไฟล์
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a8_f8_s8_01.jpg
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload dup/a8_f8_s8_01.jpg
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=result-row]")].map(e=>[e.dataset.item,e.dataset.status,e.dataset.unit].join(" ")).join(" | ")"
+"a8_f8_s8_01.jpg OK U1 | a8_f8_s8_01.jpg OK U1"
+
+### CH-1.4 ชื่อไฟล์ภาษาไทย
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload ตู้แช่สาขา1.jpg
+$ playwright-cli click [data-testid=submit-send]
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=result-row]")].map(e=>[e.dataset.item,e.dataset.status,e.dataset.unit].join(" ")).join(" | ")"
+"ตู้แช่สาขา1.jpg OK U1 | a8_f8_s8_01.jpg OK U1 | a8_f8_s8_01.jpg OK U1"
+
+### CH-1.5 ดับเบิลคลิกปุ่มส่ง
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a8_f8_s8_01.jpg a8_f8_s8_02.jpg
+$ playwright-cli dblclick [data-testid=submit-send]
+2 รายการ {'OK': 2}

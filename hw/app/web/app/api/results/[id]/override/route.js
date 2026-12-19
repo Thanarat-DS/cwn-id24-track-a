@@ -37,6 +37,10 @@ export async function POST(req, context) {
       await client.query("ROLLBACK");
       return NextResponse.json({ error: "ไม่พบรายการ" }, { status: 404 });
     }
+    if (row.status === "QUEUED" || row.status === "PROCESSING") {
+      await client.query("ROLLBACK");
+      return NextResponse.json({ error: "รายการนี้ยังไม่มีผล แก้ผลได้หลังประมวลผลเสร็จ (G8)" }, { status: 409 });
+    }
     const orig = row.original_status || row.status;
     await client.query(
       "UPDATE items SET status = $1, original_status = $2, updated_at = NOW() WHERE id = $3",

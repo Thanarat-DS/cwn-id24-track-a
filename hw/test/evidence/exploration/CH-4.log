@@ -1,0 +1,40 @@
+$ playwright-cli fill [data-testid=login-username] reviewer1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+
+### CH-4.1 เหตุผลเป็นช่องว่าง 12 ตัว
+$ playwright-cli click [data-testid=override-open]
+$ playwright-cli select [data-testid=override-status] OK
+$ playwright-cli fill [data-testid=override-reason]             
+$ playwright-cli click [data-testid=override-submit]
+- Console: 1 errors, 0 warnings
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=override-error]")].map(e=>e.innerText).join(" ") || "(ไม่มีข้อความผิดพลาด)""
+"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (G8)"
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=result-row]")].map(e=>[e.dataset.item,e.dataset.status,e.dataset.unit].join(" ")).join(" | ")"
+"a7_f6_s6.jpg WARN U1"
+
+### CH-4.2 เหตุผลเป็นอีโมจิ 9 ตัว
+$ playwright-cli fill [data-testid=override-reason] 🥤🥤🥤🥤🥤🥤🥤🥤🥤
+$ playwright-cli click [data-testid=override-submit]
+- Console: 2 errors, 0 warnings
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=override-error]")].map(e=>e.innerText).join(" ") || "(ไม่มีข้อความผิดพลาด)""
+"เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (G8)"
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=result-row]")].map(e=>[e.dataset.item,e.dataset.status,e.dataset.unit].join(" ")).join(" | ")"
+"a7_f6_s6.jpg WARN U1"
+
+### CH-4.3 แก้ผลของรายการที่ยัง QUEUED
+{"ok":true,"id":2,"status":"ALERT","original_status":"QUEUED"} HTTP 200
+2 รายการ {'ALERT': 1, 'WARN': 1}
+2 รายการ {'ALERT': 1, 'WARN': 1}
+
+### CH-4.4 รายงานของวันที่ไม่มีข้อมูล
+$ playwright-cli fill [data-testid=report-date] 2026-01-01
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=report-row]")].map(e=>JSON.stringify(e.dataset)).join(" | ")"
+"{\"testid\":\"report-row\",\"unit\":\"U1\",\"okRate\":\"NA\",\"alert\":\"none\",\"total\":\"0\",\"nOk\":\"0\",\"nWarn\":\"0\",\"nAlert\":\"0\",\"nInvalid\":\"0\",\"nError\":\"0\"} | {\"testid\":\"report-row\",\"unit\":\"U2\",\"okRate\":\"NA\",\"alert\":\"none\",\"total\":\"0\",\"nOk\":\"0\",\"nWarn\":\"0\",\"nAlert\":\"0\",\"nInvalid\":\"0\",\"nError\":\"0\"}"
+
+### CH-4.5 ชื่อไฟล์ CSV
+content-disposition: attachment; filename="roadcount-report-2026-12-19.csv"
+Date: Fri, 18 Dec 2026 17:33:15 GMT
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-19,U1,2,0,1,1,0,0,0.0
+2026-12-19,U2,0,0,0,0,0,0,NA

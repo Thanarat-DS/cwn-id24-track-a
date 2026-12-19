@@ -9,6 +9,7 @@
 ```bash
 cd /path/to/cwn-id24-track-a/hw/app
 python3 -m pip install modal
+npm --prefix dashboard install && (cd dashboard && npx playwright install chromium)     # ใช้กับทุกสคริปต์ใน dashboard/ (GIF ต้องมี ffmpeg และ gifsicle ด้วย)
 modal setup
 modal app list
 ```
@@ -101,7 +102,25 @@ curl -fsS -X POST -H "X-Control-Token: $CONTROL_TOKEN" \
   "$METRICS_URL/advance?gate=c3"
 ```
 
-หลังจากนั้น session ทำ C3 load ตามลำดับ c1, c2, c3 เอง. บันทึกการทำงาน/หน้า telemetry เป็น `evidence/gif/gpu-load.gif`. รอ log `GATE c4`, เริ่มบันทึกหน้า telemetry ให้เห็นช่วง failover (วินาที 25–45 ตาม timeline) แล้วปล่อย gate:
+หลังจากนั้น session ทำ C3 load ตามลำดับ c1, c2, c3 เอง. ตัวนับใน `/telemetry` นับเฉพาะคำตอบของงานที่ส่งผ่านเว็บ ส่วน loadgen ยิงเข้า NGINX บนเครื่อง GPU โดยตรง สคริปต์ `dashboard/record_gpu_scene.mjs` จึงส่งงานตัวอย่าง (ไม่ใช่ชุดลับ) ผ่านเว็บไปพร้อมกับอัดหน้า `/telemetry`
+
+อัด `gpu-load.gif` ตอน c3 เริ่มขั้นแรก ๆ (N ≤ 8) เพื่อให้งานที่ส่งเพิ่มไม่กระทบขั้นที่ใกล้เพดาน SLO:
+
+```bash
+node dashboard/record_gpu_scene.mjs record --name gpu-load --seconds 25 --feed 4
+node dashboard/record_gpu_scene.mjs cut --name gpu-load --from 3 --seconds 20 --out ../evidence/gif/gpu-load.gif
+```
+
+รอ log `GATE c4` แล้วให้สคริปต์เริ่มอัดและปล่อย gate เอง (อ่าน `METRICS_URL` และ `CONTROL_TOKEN` จาก environment):
+
+```bash
+node dashboard/record_gpu_scene.mjs record --name gpu-failover --seconds 110 --advance c4
+# หลังได้ failover_timeline.json: ตัดวินาทีที่ 25–45 นับจาก t0_utc
+node dashboard/record_gpu_scene.mjs cut --name gpu-failover --from 25 --seconds 20 \
+  --timeline <results>/serving/failover_timeline.json --out ../evidence/gif/gpu-failover.gif
+```
+
+ถ้าต้องปล่อย gate ด้วยมือ ให้เริ่มอัดก่อนแล้วใช้:
 
 ```bash
 curl -fsS -X POST -H "X-Control-Token: $CONTROL_TOKEN" \

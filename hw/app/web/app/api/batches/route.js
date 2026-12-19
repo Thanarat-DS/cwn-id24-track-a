@@ -52,6 +52,8 @@ export async function POST(req) {
   try {
     await client.query("BEGIN");
     if (!urgent) {
+      // One batch at a time, or two batches could both see room for the last places (G6, DESIGN.md).
+      await client.query("SELECT pg_advisory_xact_lock(101006)");
       const pRes = await client.query(
         "SELECT COUNT(*)::int AS p FROM items WHERE urgent = FALSE AND status IN ('QUEUED', 'PROCESSING')"
       );

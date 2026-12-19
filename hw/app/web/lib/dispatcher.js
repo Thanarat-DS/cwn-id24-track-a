@@ -1,4 +1,5 @@
 import { pool, ensureDb } from "./db.js";
+import { recordUpstreams } from "./upstream.js";
 import { evaluateRoadCount } from "./rules.js";
 
 const AI_BASE_URL = (process.env.AI_BASE_URL || "http://nginx:8080").replace(/\/$/, "");
@@ -96,16 +97,18 @@ async function claimNextItem() {
 }
 
 async function processItem(item) {
-  let lastError = null;
+  let lastError = "เว็บหยุดระหว่างส่งครั้งที่ 3";
   let lastUpstream = null;
   let lastReqId = null;
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  // An item that was interrupted by a restart keeps its count, so G5 never sends it a 4th time.
+  for (let attempt = item.attempts + 1; attempt <= 3; attempt++) {
     await pool.query("UPDATE items SET attempts = $1, updated_at = NOW() WHERE id = $2", [
       attempt,
       item.id,
     ]);
 
+    let tried = null; // X-Upstream of this attempt only
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 60_000);
     try {
@@ -123,27 +126,17 @@ async function processItem(item) {
         }),
         signal: controller.signal,
       });
-      clearTimeout(timer);
-
-      lastUpstream = resp.headers.get("x-upstream") || lastUpstream;
+      tried = resp.headers.get("x-upstream");
+      lastUpstream = tried || lastUpstream;
       lastReqId = resp.headers.get("x-request-id") || lastReqId;
 
       if (resp.ok) {
-        const data = await resp.json();
+        const data = await resp.json(); // the 60 s limit of G5 covers the whole answer
+        clearTimeout(timer);
         const shortSide = Math.min(item.width || 640, item.height || 640);
         const finalStatus = evaluateRoadCount(data.answer, shortSide);
 
-        if (lastUpstream) {
-          await pool.query(
-            `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
-             VALUES ($1, 1, TRUE, NOW())
-             ON CONFLICT (upstream) DO UPDATE
-             SET success_count = upstream_stats.success_count + 1,
-                 last_ok = TRUE,
-                 last_seen = NOW()`,
-            [lastUpstream]
-          );
-        }
+        await recordUpstreams(tried, true);
 
         await pool.query(
           `UPDATE items
@@ -162,19 +155,13 @@ async function processItem(item) {
         return;
       }
 
+      clearTimeout(timer);
       lastError = `HTTP ${resp.status}`;
-      if (lastUpstream) {
-        await pool.query(
-          `INSERT INTO upstream_stats (upstream, success_count, last_ok, last_seen)
-           VALUES ($1, 0, FALSE, NOW())
-           ON CONFLICT (upstream) DO UPDATE
-           SET last_ok = FALSE, last_seen = NOW()`,
-          [lastUpstream]
-        );
-      }
+      await recordUpstreams(tried, false);
     } catch (err) {
       clearTimeout(timer);
       lastError = err.name === "AbortError" ? "timeout 60s" : String(err.message || err);
+      await recordUpstreams(tried, false).catch(() => {});
     }
   }
 
@@ -193,10 +180,17 @@ export function startDispatcher() {
   globalThis.__rcDispatcherStarted = true;
 
   let active = 0;
+  let recovery = null;
 
   async function tick() {
     try {
       await ensureDb();
+      // Before the first claim, every PROCESSING item was left behind by the previous process.
+      // Ticks can overlap, so they all wait for the same single update.
+      recovery ??= pool
+        .query("UPDATE items SET status = 'QUEUED', updated_at = NOW() WHERE status = 'PROCESSING'")
+        .catch((err) => { recovery = null; throw err; });
+      await recovery;
       while (active < CONCURRENCY) {
         const item = await claimNextItem();
         if (!item) break;

@@ -12,7 +12,8 @@ export async function POST(req) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   await ensureDb();
-  await pool.query("TRUNCATE TABLE overrides, items, upstream_stats RESTART IDENTITY CASCADE");
+  // Item ids keep counting up: work still in flight must not write its result into a new item.
+  await pool.query("TRUNCATE TABLE overrides, items, upstream_stats CONTINUE IDENTITY CASCADE");
   await pool.query(
     "UPDATE dispatcher_state SET paused = FALSE, consecutive_urgent = 0, next_seq = 1 WHERE id = 1"
   );

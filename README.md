@@ -22,8 +22,7 @@ github.com/Thanarat-DS/cwn-id24-track-b
 - **GitHub Repo / Branch:** [github.com/Thanarat-DS/cwn-id24-track-a](https://github.com/Thanarat-DS/cwn-id24-track-a) · `main`
 - **ประเภทอินพุต:** ภาพชั้นตู้แช่เครื่องดื่ม
 - **โมเดลหลัก:** YOLO11s (Fine-tune 3 คลาส: cola / fanta / sprite)
-- **Dataset:** Roboflow Beverage Cooler Stock (1,547 train / 486 val) *(ไม่มีโฟลเดอร์ `test/` ต้องห้าม)*
-- **จุดเด่นเฉพาะข้อนี้:** โมเดล fine-tuned ทดสอบจริงได้ `mAP50 = 0.958` + Metric Strip ไฮไลต์แดงทันทีเมื่อยี่ห้อใดใกล้หมด
+- **Dataset:** Roboflow soda bottles v4 (train 1,547 · validation 486 · ไม่ใช้โฟลเดอร์ `test/`)
 
 ---
 
@@ -48,7 +47,9 @@ cwn-id24-track-a/
     │   ├── mock-ai/             # โมเดลจำลอง 2 ตัวสำหรับทดสอบ V1–V17
     │   ├── web/                 # Next.js 15 App (/login, /submit, /results, /report, /telemetry)
     │   └── ai/                  # สคริปต์ฝั่ง GPU (train / serve / eval / loadgen)
-    ├── test/                    # Unit test กติกา R1–R4 (rules-explain.test.mjs)
+    ├── test/                    # Charter · Test Plan · Test Report · Bug Hunt · ชุดทดสอบ Playwright (e2e/)
+    ├── evidence/gif/            # GIF 1 ไฟล์ต่อ 1 Test Case
+    ├── plan/ · agent-team/      # แผน DAG และบันทึกการทำงานของทีม AI
     └── results/                 # โฟลเดอร์เก็บผลหลังรันบน GPU ตอน T0
 ```
 
@@ -69,32 +70,20 @@ cwn-id24-track-a/
 - **Docker Desktop** (สำหรับรัน PostgreSQL + NGINX + Next.js + Mock AI)
 - **Node.js ≥ 20** (สำหรับรัน Unit Test, Playwright E2E และพัฒนาเว็บ)
 - **Python 3.11 / 3.12** (สำหรับเทรน/ประเมินผล AI และรัน Modal CLI)
-- **ffmpeg** (สำหรับแตกเฟรมวิดีโอและแปลงวิดีโอ Playwright เป็น GIF: `brew install ffmpeg`)
+- **ffmpeg** และ **gifsicle** (แปลงวิดีโอของ Playwright เป็น GIF)
 
-### 3.2 ติดตั้ง Library ฝั่งเว็บ & E2E Testing
+### 3.2 ติดตั้งชุดทดสอบ Playwright
 ```bash
-# 1) ติดตั้ง dependencies ของ Next.js Web App (กรณีรันนอก Docker)
-cd hw/app/web
+cd hw/test/e2e
 npm install
-
-# 2) ติดตั้ง Playwright + Chromium สำหรับรันชุดทดสอบ V1–V17 และอัด GIF
-npm install -D playwright
 npx playwright install chromium
 ```
 
-### 3.3 ติดตั้ง Library ฝั่ง AI / Multi-GPU
-> ใช้ `ultralytics` (YOLO11s) สำหรับเทรน/ตรวจจับวัตถุ และ `modal` สำหรับเทรน 2× NVIDIA L4 (DDP)
-
+### 3.3 ติดตั้งฝั่ง GPU
+ไลบรารีเทรนและ Serving อยู่ใน image ที่ Modal สร้างจาก `hw/app/ai/modal/common.py` บนเครื่องผู้รันติดตั้งเฉพาะ CLI
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install ultralytics torch torchvision pyyaml pillow fastapi uvicorn modal
-
-# เชื่อมบัญชี Modal (ครั้งเดียว) สำหรับเทรน 2× NVIDIA L4 ฟรี $30/เดือน
-modal token new
-modal volume create hw-data
-modal volume create hf-cache
-modal volume create hw-results
+python3 -m pip install modal
+modal setup
 ```
 
 ---
@@ -122,26 +111,27 @@ cd hw/app
 BUG_MODE=1 docker compose up -d --build
 ```
 
-### 4.3 รัน Unit Test กติกา `R1–R4` และ `explainStatus`
+### 4.3 รันชุดทดสอบ
 ```bash
+# กติกา R1–R4
 node --test hw/test/rules-explain.test.mjs
+# Playwright ทุก Test Case พร้อมอัด GIF (ต้องเปิดเว็บตามข้อ 4.1 ก่อน)
+cd hw/test/e2e && node run.mjs --gif
 ```
 
-### 4.4 รันเว็บต่อกับโมเดล AI จริง (Local / Remote GPU)
-แก้ไฟล์ `hw/app/.env` (ห้าม commit `.env` ขึ้น Git):
+### 4.4 ต่อเว็บกับโมเดลบนเครื่อง GPU
+ตั้งค่าใน `hw/app/.env` แล้วสั่ง `docker compose up -d web` ใหม่ ห้าม commit ไฟล์ `.env`
 ```env
 AI_MODE=gpu
-AI_BASE_URL=http://host.docker.internal:8199/p/10
-```
-แล้วรีสตาร์ต `web`:
-```bash
-cd hw/app && docker compose up -d web
+AI_BASE_URL=<ที่อยู่ NGINX ที่ session พิมพ์ออกมา>
+AI_API_KEY=<กุญแจของ session>
 ```
 
-### 4.5 เทรน Multi-GPU (2× NVIDIA L4 DDP บน Modal)
+### 4.5 เทรน วัดผล และเปิด Serving บน 2 GPU
+ใช้ Modal แทน Vast.ai ตามที่ผู้สอนอนุญาต ทุกขั้นรันต่อเนื่องในเครื่องเดียว (`L4:2`) ขั้นตอนเต็มอยู่ใน [`hw/app/RUNBOOK-MODAL.md`](hw/app/RUNBOOK-MODAL.md)
 ```bash
-source .venv/bin/activate
-modal run _prep_id24/modal_train_track_a.py --data-yaml /data/coolercheck/data.yaml --epochs 30 --batch 32 --name coolercheck_2gpu
+cd hw/app
+modal run --detach ai/modal/session.py --gate-timeout-min 60
 ```
 
 ---
@@ -156,16 +146,7 @@ modal run _prep_id24/modal_train_track_a.py --data-yaml /data/coolercheck/data.y
 
 ---
 
-## 6. ขั้นตอนส่งงานจริงหลัง T0 (เมื่อสุ่มได้ข้อนี้)
-1. ใส่ `nonce`, `hidden_eval/`, และ `recorder.py` ที่อาจารย์แจก
-2. รันระยะ B (`hw/plan/blocks.json`, `hw/agent-team/`) และระยะ D (`CHARTERS.md`, `EXPLORATION.md`, `BUG-HUNT.md`, `evidence/gif/TC-*.gif`)
-3. รันระยะ M (เทรน Multi-GPU ≤ 60 นาที + เทียบ Before vs After + วัดผล `hidden_eval/` ได้ `predictions_baseline.jsonl` & `predictions_trained.jsonl`)
-4. รันระยะ C (Serve 2 GPU หลัง NGINX + `loadgen` + `gpu-e2e.gif`) และระยะ E (`hw_checker precheck`)
-5. ติด tag **`hw-final`** บน `main` + สร้าง GitHub Release ชื่อ **`hw-final`** แนบไฟล์ **`best.pt`** แล้วส่ง URL + commit ID ใน Google Form ภายใน **20 ธ.ค. 2569 18:00 น.**
-
----
-
-## 7. เอกสารในโปรเจกต์
+## 6. เอกสารในโปรเจกต์
 
 | ส่วน | ที่อยู่ |
 |---|---|

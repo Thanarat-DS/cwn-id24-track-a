@@ -1,0 +1,29 @@
+$ playwright-cli fill [data-testid=login-username] staff1
+$ playwright-cli fill [data-testid=login-password] Hw-test-pass
+$ playwright-cli click [data-testid=login-submit]
+
+### CH-3.1 shelf_a1_f0_s0.jpg
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload shelf_a1_f0_s0.jpg
+$ playwright-cli click [data-testid=submit-send]
+shelf_a1_f0_s0.jpg ALERT null
+
+### CH-3.2 a1000_f8_s8.jpg
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a1000_f8_s8.jpg
+$ playwright-cli click [data-testid=submit-send]
+a1000_f8_s8.jpg INVALID null
+
+### CH-3.3 a0_f46_s0.jpg
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a0_f46_s0.jpg
+$ playwright-cli click [data-testid=submit-send]
+a0_f46_s0.jpg INVALID null
+
+### CH-3.4 a09_f07_s05.jpg
+$ playwright-cli click label:has([data-testid=submit-files]), .drop
+$ playwright-cli upload a09_f07_s05.jpg
+$ playwright-cli click [data-testid=submit-send]
+a09_f07_s05.jpg OK null
+$ playwright-cli eval "() => [...document.querySelectorAll("[data-testid=result-row]")].map(e=>[e.dataset.item,e.dataset.status,e.dataset.unit].join(" ")).join(" | ")"
+"a09_f07_s05.jpg OK U1 | a0_f46_s0.jpg INVALID U1 | a1000_f8_s8.jpg INVALID U1 | shelf_a1_f0_s0.jpg ALERT U1"

@@ -7,8 +7,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function parseFilename(filename) {
   const base = String(filename || "").split(/[\\/]/).pop().replace(/\.[^.]*$/, "");
-  const m = base.match(/a(\d+)_f(\d+)_s(\d+)/i);
-  if (m) return { cola: Number(m[1]), fanta: Number(m[2]), sprite: Number(m[3]) };
+  const m = base.match(/^a(\d+)_f(\d+)_s(\d+)/);
+  const counts = m ? m.slice(1).map(Number) : [];
+  if (m && counts.every((n) => n <= 999)) return { cola: counts[0], fanta: counts[1], sprite: counts[2] };
   return { cola: 8, fanta: 8, sprite: 8 };
 }
 
@@ -36,7 +37,15 @@ http.createServer(async (req, res) => {
     const payload = JSON.parse(body || "{}");
     const filename = String(payload.filename || "");
     const itemKey = String(payload.item_id || filename);
-    if (DELAY_MS > 0) await sleep(DELAY_MS);
+    // Extra words for the edges of G5: fail1 fails only the first attempt, slow59 answers it after 59 s.
+    const first = Number(payload.attempt || 1) === 1;
+    const slow = filename.match(/slow(\d{1,2})/i);
+    if (slow && first) await sleep(Number(slow[1]) * 1000);
+    else if (DELAY_MS > 0) await sleep(DELAY_MS);
+    if (/fail1/i.test(filename) && first) {
+      res.writeHead(500, { "Content-Type": "application/json" });
+      return res.end(JSON.stringify({ error: "mock fail1 (attempt 1)" }));
+    }
     if (/poison/i.test(filename)) {
       res.writeHead(500, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({ error: "mock poison failure" }));

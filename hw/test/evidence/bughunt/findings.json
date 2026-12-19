@@ -1,0 +1,30 @@
+{
+ "caught": [
+  {
+   "rule": "G3 ชุดด่วนไม่เกิน 5",
+   "tc": [
+    "TC-G3-3"
+   ],
+   "expected": "ชุดด่วน 6 รูปถูกปฏิเสธ บันทึก 0 รายการ",
+   "symptom": "เพดานของชุดด่วนเลื่อนจาก 5 เป็นอย่างน้อย 6"
+  },
+  {
+   "rule": "R1 จำนวนขวดรวม",
+   "tc": [
+    "TC-R1-5"
+   ],
+   "expected": "T = 20 ได้ `OK`",
+   "symptom": "เส้น `WARN` รวมค่า 20 เข้าไปด้วย"
+  },
+  {
+   "rule": "R4 ภาพใช้ไม่ได้",
+   "tc": [
+    "TC-R4-5"
+   ],
+   "expected": "T = 45 ได้ `OK`",
+   "symptom": "เส้น `INVALID` รวมค่า 45 เข้าไปด้วย"
+  }
+ ],
+ "missed": [],
+ "notes": "- ใช้ชุดทดสอบเดียวกับ [TEST-PLAN.md](TEST-PLAN.md) ไม่มีข้อใดเขียนขึ้นเพื่อบั๊กชุดนี้ ค่าขอบมาจากตารางในโจทย์\n- เว้น TC-BUG, TC-ML, TC-SRV และ TC-SYS เพราะไม่ได้ทดสอบกติกาของเว็บ\n- รันกับ stack แยกอีกชุดที่เปิดด้วย [`e2e/docker-compose.bug.yml`](e2e/docker-compose.bug.yml)\n- รันลองครั้งแรกเมื่อ 00:24 น. ก่อนแก้ข้อบกพร่องของเว็บ จับได้ 3 ข้อเดียวกันนี้ ตอนนั้นมีอีก 3 ข้อที่ไม่ผ่านเพราะข้อบกพร่องจริงและสคริปต์ผิด ซึ่งแยกไว้ใน [TEST-REPORT.md](TEST-REPORT.md)\n\n```bash\ncd hw/test/e2e\nBASE_URL=http://127.0.0.1:3440 COMPOSE_PROJECT=bughunt NGINX_LOG=/tmp/bughunt-logs/nginx_access.log EXPECT_BUG_MODE=1 \\\n  node run.mjs --only '^TC-(?!BUG|ML|SRV|SYS)' --out ../evidence/bughunt\n```"
+}

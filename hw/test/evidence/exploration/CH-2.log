@@ -1,0 +1,21 @@
+
+### CH-2.1 คิวค้าง 190 แล้วส่งชุด 10 รูปพร้อมกัน 8 คำขอ
+201 201 201 201 201 201 201
+$ curl ส่งชุด 10 รูป × 8 คำขอพร้อมกัน
+      3 201
+      5 429
+ค้างในคิว: 220
+
+### CH-2.2 ส่ง 30 รูปแล้วรีสตาร์ตเว็บกลางทาง
+201
+30 รายการ {'QUEUED': 27, 'PROCESSING': 2, 'OK': 1}
+ Container app-web-1 Started 
+30 รายการ {'QUEUED': 10, 'PROCESSING': 2, 'OK': 18}
+30 รายการ {'OK': 28, 'PROCESSING': 2}
+
+### CH-2.3 หยุด mock ทั้ง 2 ตัวแล้วส่ง 1 รูป
+ Container app-mock-ai-0-1 Stopped 
+201
+ERROR attempts 3
+{"status":"ok"}
+ Container app-mock-ai-1-1 Started 

@@ -1,0 +1,12 @@
+# Second copy of the stack with BUG_MODE=1 for BUG-HUNT (D5). Separate project, port and log folder.
+#   docker compose -p bughunt -f ../../app/docker-compose.yml -f docker-compose.bug.yml --env-file ../../app/.env.example up -d --build
+# Relative paths are resolved from the folder of the first -f file (hw/app).
+services:
+  web:
+    ports: !override ["${BUG_PORT:-3440}:3430"]
+    environment:
+      BUG_MODE: "1"
+  nginx:
+    volumes: !override
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${BUG_LOGS:-/tmp/bughunt-logs}:/var/log/nginx

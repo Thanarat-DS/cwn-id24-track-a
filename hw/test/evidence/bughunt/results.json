@@ -1,0 +1,924 @@
+{
+ "base_url": "http://127.0.0.1:3440",
+ "started_utc": "2026-12-19T02:52:34.238Z",
+ "finished_utc": "2026-12-19T02:59:25.234Z",
+ "browser": "chromium 160.0.8195.19",
+ "bug_mode": true,
+ "total": 73,
+ "passed": 70,
+ "results": [
+  {
+   "id": "TC-AUTH-1",
+   "title": "ล็อกอินได้ครบ 4 บัญชี",
+   "refs": [
+    "FR-01",
+    "G12"
+   ],
+   "expected": "staff ไป /submit · reviewer1 ไป /results · admin1 ไป /telemetry",
+   "ok": true,
+   "actual": "staff ไป /submit · reviewer1 ไป /results · admin1 ไป /telemetry",
+   "ms": 2996
+  },
+  {
+   "id": "TC-AUTH-2",
+   "title": "รหัสผ่านผิดเข้าไม่ได้",
+   "refs": [
+    "FR-01",
+    "NFR-05"
+   ],
+   "expected": "แสดง login-error · ยังอยู่หน้า /login",
+   "ok": true,
+   "actual": "login-error: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+   "ms": 500
+  },
+  {
+   "id": "TC-SEC-1",
+   "title": "Test API ต้องมีกุญแจ และ cookie เป็น HttpOnly",
+   "refs": [
+    "FR-12",
+    "NFR-05"
+   ],
+   "expected": "ไม่มีกุญแจหรือกุญแจผิดถูกปฏิเสธ · cookie มี HttpOnly และ SameSite=Lax",
+   "ok": true,
+   "actual": "HTTP 403 และ 403 · HttpOnly SameSite=Lax",
+   "ms": 419
+  },
+  {
+   "id": "TC-G1-1",
+   "title": "ชุดว่างถูกปฏิเสธ",
+   "refs": [
+    "FR-02",
+    "G1"
+   ],
+   "expected": "ปุ่มส่งกดไม่ได้ · API ตอบ 400 · ไม่มีรายการเพิ่ม",
+   "ok": true,
+   "actual": "ปุ่มส่งกดไม่ได้ · API ตอบ 400 · ไม่มีรายการเพิ่ม",
+   "ms": 459
+  },
+  {
+   "id": "TC-G1-2",
+   "title": "ชุด 30 รูปรับ และเสร็จใน 60 วินาที",
+   "refs": [
+    "FR-02",
+    "FR-03",
+    "G1",
+    "NFR-04"
+   ],
+   "expected": "รับครบ 30 รายการ · ทุกรายการเป็น OK ภายใน 60 วินาที",
+   "ok": true,
+   "actual": "30 รายการ OK ใน 2.3 วินาที",
+   "ms": 5249
+  },
+  {
+   "id": "TC-G1-4",
+   "title": "ชุด 1 · 2 · 29 รูปรับ",
+   "refs": [
+    "FR-02",
+    "G1"
+   ],
+   "expected": "รับทุกชุด · จำนวนรายการรวม 1 · 3 · 32",
+   "ok": true,
+   "actual": "รับทุกชุด · จำนวนรายการรวม 1 · 3 · 32",
+   "ms": 4747
+  },
+  {
+   "id": "TC-G1-3",
+   "title": "ชุด 31 รูปถูกปฏิเสธทั้งชุด",
+   "refs": [
+    "FR-02",
+    "G1"
+   ],
+   "expected": "แสดง submit-error · ไม่บันทึกรายการใด",
+   "ok": true,
+   "actual": "HTTP 400 · ขนาดชุดต้องอยู่ระหว่าง 1–30 รายการ (G1)",
+   "ms": 830
+  },
+  {
+   "id": "TC-G2-1",
+   "title": "ไฟล์ 5 MB พอดีและน้อยกว่า 1 ไบต์รับ",
+   "refs": [
+    "FR-02",
+    "G2"
+   ],
+   "expected": "รับทั้ง 2 ไฟล์ และได้ OK",
+   "ok": true,
+   "actual": "รับทั้ง 2 ไฟล์ และได้ OK",
+   "ms": 4634
+  },
+  {
+   "id": "TC-G2-2",
+   "title": "ไฟล์เกิน 5 MB 1 ไบต์ ปฏิเสธทั้งชุด",
+   "refs": [
+    "FR-02",
+    "G2"
+   ],
+   "expected": "แสดง submit-error · ไฟล์ปกติก็ไม่ถูกบันทึก",
+   "ok": true,
+   "actual": "HTTP 400 · ไฟล์ a8_f8_s8_over.jpg ใหญ่เกิน 5 MB (G2)",
+   "ms": 1682
+  },
+  {
+   "id": "TC-G2-3",
+   "title": "ไฟล์ข้อความปลอมนามสกุล .jpg ปฏิเสธทั้งชุด",
+   "refs": [
+    "FR-02",
+    "G2"
+   ],
+   "expected": "แสดง submit-error · ไม่บันทึกรายการใด",
+   "ok": true,
+   "actual": "เนื้อไฟล์ a8_f8_s8_fake.jpg ไม่ใช่ภาพ JPG/PNG ที่ถูกต้อง (G2)",
+   "ms": 811
+  },
+  {
+   "id": "TC-G2-4",
+   "title": "ไฟล์ PNG รับ",
+   "refs": [
+    "FR-02",
+    "G2"
+   ],
+   "expected": "ได้ OK",
+   "ok": true,
+   "actual": "ได้ OK",
+   "ms": 1761
+  },
+  {
+   "id": "TC-G3-1",
+   "title": "ชุดด่วน 4 รูปรับ",
+   "refs": [
+    "FR-02",
+    "G3"
+   ],
+   "expected": "4 แถวมี data-urgent=true และได้ OK",
+   "ok": true,
+   "actual": "4 แถวมี data-urgent=true และได้ OK",
+   "ms": 1724
+  },
+  {
+   "id": "TC-G3-2",
+   "title": "ชุดด่วน 5 รูปรับ",
+   "refs": [
+    "FR-02",
+    "G3"
+   ],
+   "expected": "5 แถวมี data-urgent=true และได้ OK",
+   "ok": true,
+   "actual": "5 แถวมี data-urgent=true และได้ OK",
+   "ms": 1740
+  },
+  {
+   "id": "TC-G3-3",
+   "title": "ชุดด่วน 6 รูปถูกปฏิเสธทั้งชุด",
+   "refs": [
+    "FR-02",
+    "G3"
+   ],
+   "expected": "แสดง submit-error · ไม่บันทึกรายการใด",
+   "ok": false,
+   "actual": "จำนวนรายการที่บันทึก: คาด 0 ได้ 6",
+   "kind": "expectation",
+   "ms": 882
+  },
+  {
+   "id": "TC-G4-1",
+   "title": "คิวด่วน 4 ต่อปกติ 1",
+   "refs": [
+    "FR-04",
+    "G4"
+   ],
+   "expected": "ลำดับ UUUUN UUUUN UU แล้วปกติ 8 รายการ ตามเวลาที่รับ",
+   "ok": true,
+   "actual": "u01 u02 u03 u04 n01 u05 u06 u07 u08 n02 u09 u10 n03 n04 n05 n06 n07 n08 n09 n10",
+   "ms": 4190
+  },
+  {
+   "id": "TC-G4-2",
+   "title": "ไม่มีงานปกติรอ ด่วนติดกันเกิน 4 ได้",
+   "refs": [
+    "FR-04",
+    "G4"
+   ],
+   "expected": "ทั้ง 6 รายการได้ seq 1–6 และ OK",
+   "ok": true,
+   "actual": "ทั้ง 6 รายการได้ seq 1–6 และ OK",
+   "ms": 2794
+  },
+  {
+   "id": "TC-G5-1",
+   "title": "ล้ม 2 ครั้งแล้วสำเร็จในครั้งที่ 3",
+   "refs": [
+    "FR-04",
+    "G5"
+   ],
+   "expected": "fail2 ได้ OK data-attempts=3 · ไฟล์ปกติได้ OK data-attempts=1",
+   "ok": true,
+   "actual": "fail2 ได้ OK data-attempts=3 · ไฟล์ปกติได้ OK data-attempts=1",
+   "ms": 1808
+  },
+  {
+   "id": "TC-G5-2",
+   "title": "ล้มครบ 3 ครั้งเป็น ERROR และไม่กระทบรายการอื่น",
+   "refs": [
+    "FR-04",
+    "G5"
+   ],
+   "expected": "poison ได้ ERROR data-attempts=3 ไม่มีครั้งที่ 4 · อีก 2 ไฟล์ได้ OK",
+   "ok": true,
+   "actual": "poison ได้ ERROR data-attempts=3 ไม่มีครั้งที่ 4 · อีก 2 ไฟล์ได้ OK",
+   "ms": 3888
+  },
+  {
+   "id": "TC-G5-3",
+   "title": "ส่งรายการที่ ERROR ใหม่ได้",
+   "refs": [
+    "FR-04",
+    "G5"
+   ],
+   "expected": "รับเป็นรายการใหม่ แถวเดิมยังอยู่",
+   "ok": true,
+   "actual": "รับเป็นรายการใหม่ แถวเดิมยังอยู่",
+   "ms": 3522
+  },
+  {
+   "id": "TC-G5-4",
+   "title": "ล้ม 1 ครั้งแล้วสำเร็จในครั้งที่ 2",
+   "refs": [
+    "FR-04",
+    "G5"
+   ],
+   "expected": "OK · data-attempts=2",
+   "ok": true,
+   "actual": "OK · data-attempts=2",
+   "ms": 2571
+  },
+  {
+   "id": "TC-G5-5",
+   "title": "คำตอบที่ 59 วินาทีรับ ที่ 61 วินาทีหมดเวลาและลองใหม่",
+   "refs": [
+    "FR-04",
+    "G5"
+   ],
+   "expected": "slow59 ได้ OK data-attempts=1 · slow61 ได้ OK data-attempts=2",
+   "ok": true,
+   "actual": "slow59 ได้ OK data-attempts=1 · slow61 ได้ OK data-attempts=2",
+   "ms": 62971
+  },
+  {
+   "id": "TC-G6-1",
+   "title": "คิวปกติค้าง 199 แล้วส่งอีก 1 รับเป็น 200",
+   "refs": [
+    "FR-03",
+    "FR-09",
+    "G6"
+   ],
+   "expected": "รับ · telemetry-pending = 200",
+   "ok": true,
+   "actual": "รับ · telemetry-pending = 200",
+   "ms": 1832
+  },
+  {
+   "id": "TC-G6-2",
+   "title": "รายการที่ 201 ได้ 429 พร้อม Retry-After 60",
+   "refs": [
+    "FR-02",
+    "G6"
+   ],
+   "expected": "HTTP 429 · Retry-After: 60 · แสดง submit-error · คิวยัง 200",
+   "ok": true,
+   "actual": "429 · Retry-After 60 · คิวงานปกติเต็ม (200 + 1 > 200) กรุณาลองใหม่ใน 60 วินาที (G6)",
+   "ms": 769
+  },
+  {
+   "id": "TC-G6-3",
+   "title": "Retry-After เพิ่มตามจำนวนที่เกิน",
+   "refs": [
+    "FR-02",
+    "G6"
+   ],
+   "expected": "Retry-After 60 · 60 · 60 · 120 · 120 · 180",
+   "ok": true,
+   "actual": "Retry-After 60 · 60 · 60 · 120 · 120 · 180",
+   "ms": 1077
+  },
+  {
+   "id": "TC-G6-4",
+   "title": "คิวปกติเต็มแล้วชุดด่วนยังรับ",
+   "refs": [
+    "FR-02",
+    "G6",
+    "G3"
+   ],
+   "expected": "รับ 5 รายการ · ถูกหยิบก่อน (seq ≤ 6)",
+   "ok": true,
+   "actual": "รับ 5 รายการ · ถูกหยิบก่อน (seq ≤ 6)",
+   "ms": 6796
+  },
+  {
+   "id": "TC-G6-5",
+   "title": "หลายคนส่งพร้อมกันแล้วคิวไม่เกิน 200",
+   "refs": [
+    "FR-03",
+    "G6",
+    "NFR-06"
+   ],
+   "expected": "รับ 1 ชุด · 429 อีก 7 ชุด · telemetry-pending = 200",
+   "ok": true,
+   "actual": "รับ 1 ชุด · 429 อีก 7 ชุด · telemetry-pending = 200",
+   "ms": 1457
+  },
+  {
+   "id": "TC-OUT-2",
+   "title": "รีสตาร์ตเว็บกลางทางแล้วไม่มีงานหายหรือค้าง",
+   "refs": [
+    "FR-03",
+    "FR-04",
+    "G5",
+    "NFR-06"
+   ],
+   "expected": "ครบ 30 รายการเป็น OK · data-attempts ไม่เกิน 3",
+   "ok": true,
+   "actual": "ครบ 30 รายการเป็น OK · data-attempts ไม่เกิน 3",
+   "ms": 6443
+  },
+  {
+   "id": "TC-OUT-1",
+   "title": "รายการใหม่ใน Outbox เริ่มที่ QUEUED",
+   "refs": [
+    "FR-03",
+    "NFR-06"
+   ],
+   "expected": "QUEUED attempts=0 seq ว่าง · หลังเปิดได้ OK และ seq 1–2",
+   "ok": true,
+   "actual": "QUEUED attempts=0 seq ว่าง · หลังเปิดได้ OK และ seq 1–2",
+   "ms": 3214
+  },
+  {
+   "id": "TC-R1-1",
+   "title": "a3_f3_s3 → ALERT",
+   "refs": [
+    "FR-05",
+    "R1"
+   ],
+   "expected": "ALERT",
+   "ok": true,
+   "actual": "ALERT",
+   "ms": 3037
+  },
+  {
+   "id": "TC-R1-2",
+   "title": "a4_f3_s3 → WARN",
+   "refs": [
+    "FR-05",
+    "R1"
+   ],
+   "expected": "WARN",
+   "ok": true,
+   "actual": "WARN",
+   "ms": 3299
+  },
+  {
+   "id": "TC-R1-3",
+   "title": "a5_f3_s3 → WARN",
+   "refs": [
+    "FR-05",
+    "R1"
+   ],
+   "expected": "WARN",
+   "ok": true,
+   "actual": "WARN",
+   "ms": 3205
+  },
+  {
+   "id": "TC-R1-4",
+   "title": "a7_f6_s6 → WARN",
+   "refs": [
+    "FR-05",
+    "R1"
+   ],
+   "expected": "WARN",
+   "ok": true,
+   "actual": "WARN",
+   "ms": 4574
+  },
+  {
+   "id": "TC-R1-5",
+   "title": "a8_f6_s6 → OK",
+   "refs": [
+    "FR-05",
+    "R1"
+   ],
+   "expected": "OK",
+   "ok": false,
+   "actual": "สถานะ: คาด [\"OK\",\"OK\"] ได้ [\"WARN\",\"WARN\"]",
+   "kind": "expectation",
+   "ms": 2016
+  },
+  {
+   "id": "TC-R1-6",
+   "title": "a9_f6_s6 → OK",
+   "refs": [
+    "FR-05",
+    "R1"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 3104
+  },
+  {
+   "id": "TC-R2-1",
+   "title": "a12_f12_s0 → ALERT",
+   "refs": [
+    "FR-05",
+    "R2"
+   ],
+   "expected": "ALERT",
+   "ok": true,
+   "actual": "ALERT",
+   "ms": 2838
+  },
+  {
+   "id": "TC-R3-1",
+   "title": "a12_f12_s1 → WARN",
+   "refs": [
+    "FR-05",
+    "R2",
+    "R3"
+   ],
+   "expected": "WARN",
+   "ok": true,
+   "actual": "WARN",
+   "ms": 3365
+  },
+  {
+   "id": "TC-R3-2",
+   "title": "a12_f12_s2 → WARN",
+   "refs": [
+    "FR-05",
+    "R2",
+    "R3"
+   ],
+   "expected": "WARN",
+   "ok": true,
+   "actual": "WARN",
+   "ms": 2835
+  },
+  {
+   "id": "TC-R3-3",
+   "title": "a12_f12_s3 → OK",
+   "refs": [
+    "FR-05",
+    "R3"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 3154
+  },
+  {
+   "id": "TC-R3-4",
+   "title": "a12_f12_s4 → OK",
+   "refs": [
+    "FR-05",
+    "R3"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 3071
+  },
+  {
+   "id": "TC-R4-1",
+   "title": "a0_f0_s0 → INVALID",
+   "refs": [
+    "FR-05",
+    "R4"
+   ],
+   "expected": "INVALID",
+   "ok": true,
+   "actual": "INVALID",
+   "ms": 2717
+  },
+  {
+   "id": "TC-R4-2",
+   "title": "a1_f0_s0 → ALERT",
+   "refs": [
+    "FR-05",
+    "R4",
+    "R1",
+    "R2"
+   ],
+   "expected": "ALERT",
+   "ok": true,
+   "actual": "ALERT",
+   "ms": 3269
+  },
+  {
+   "id": "TC-R4-3",
+   "title": "a1_f1_s0 → ALERT",
+   "refs": [
+    "FR-05",
+    "R4",
+    "R1",
+    "R2"
+   ],
+   "expected": "ALERT",
+   "ok": true,
+   "actual": "ALERT",
+   "ms": 3178
+  },
+  {
+   "id": "TC-R4-4",
+   "title": "a20_f18_s6 → OK",
+   "refs": [
+    "FR-05",
+    "R4"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 2817
+  },
+  {
+   "id": "TC-R4-5",
+   "title": "a20_f19_s6 → OK",
+   "refs": [
+    "FR-05",
+    "R4"
+   ],
+   "expected": "OK",
+   "ok": false,
+   "actual": "สถานะ: คาด [\"OK\",\"OK\"] ได้ [\"INVALID\",\"INVALID\"]",
+   "kind": "expectation",
+   "ms": 3161
+  },
+  {
+   "id": "TC-R4-6",
+   "title": "a20_f20_s6 → INVALID",
+   "refs": [
+    "FR-05",
+    "R4"
+   ],
+   "expected": "INVALID",
+   "ok": true,
+   "actual": "INVALID",
+   "ms": 3275
+  },
+  {
+   "id": "TC-PRI-1",
+   "title": "a0_f0_s0_pri → INVALID",
+   "refs": [
+    "FR-05",
+    "G7",
+    "R4",
+    "R2"
+   ],
+   "expected": "INVALID",
+   "ok": true,
+   "actual": "INVALID",
+   "ms": 3141
+  },
+  {
+   "id": "TC-PRI-2",
+   "title": "a30_f15_s1 → INVALID",
+   "refs": [
+    "FR-05",
+    "G7",
+    "R4",
+    "R3"
+   ],
+   "expected": "INVALID",
+   "ok": true,
+   "actual": "INVALID",
+   "ms": 3129
+  },
+  {
+   "id": "TC-PRI-3",
+   "title": "a3_f3_s2 → ALERT",
+   "refs": [
+    "FR-05",
+    "G7",
+    "R1",
+    "R3"
+   ],
+   "expected": "ALERT",
+   "ok": true,
+   "actual": "ALERT",
+   "ms": 3338
+  },
+  {
+   "id": "TC-PRI-4",
+   "title": "a0_f46_s0 → INVALID",
+   "refs": [
+    "FR-05",
+    "G7",
+    "R4",
+    "R2"
+   ],
+   "expected": "INVALID",
+   "ok": true,
+   "actual": "INVALID",
+   "ms": 3072
+  },
+  {
+   "id": "TC-MOCK-1",
+   "title": "cooler → OK",
+   "refs": [
+    "FR-05",
+    "FR-12"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 2852
+  },
+  {
+   "id": "TC-MOCK-2",
+   "title": "shelf_a1_f0_s0 → OK",
+   "refs": [
+    "FR-05",
+    "FR-12"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 2701
+  },
+  {
+   "id": "TC-MOCK-3",
+   "title": "a1000_f0_s0 → OK",
+   "refs": [
+    "FR-05",
+    "FR-12"
+   ],
+   "expected": "OK",
+   "ok": true,
+   "actual": "OK",
+   "ms": 2827
+  },
+  {
+   "id": "TC-G8-1",
+   "title": "เหตุผล 9 ตัวอักษรถูกปฏิเสธ",
+   "refs": [
+    "FR-07",
+    "G8"
+   ],
+   "expected": "แสดง override-error · สถานะยังเป็น WARN",
+   "ok": true,
+   "actual": "เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (G8)",
+   "ms": 1719
+  },
+  {
+   "id": "TC-G8-2",
+   "title": "เหตุผล 10 ตัวอักษรรับ และเก็บสถานะเดิม",
+   "refs": [
+    "FR-07",
+    "G8"
+   ],
+   "expected": "data-status=OK · data-original-status=WARN",
+   "ok": true,
+   "actual": "data-status=OK · data-original-status=WARN",
+   "ms": 2478
+  },
+  {
+   "id": "TC-G8-3",
+   "title": "เหตุผล 11 ตัวอักษรรับ และเก็บสถานะเดิม",
+   "refs": [
+    "FR-07",
+    "G8"
+   ],
+   "expected": "data-status=OK · data-original-status=WARN",
+   "ok": true,
+   "actual": "data-status=OK · data-original-status=WARN",
+   "ms": 2526
+  },
+  {
+   "id": "TC-G8-4",
+   "title": "ผู้ส่งงานแก้ผลไม่ได้",
+   "refs": [
+    "FR-07",
+    "FR-10",
+    "G8",
+    "G12"
+   ],
+   "expected": "ไม่มีปุ่ม override-open · API ตอบ 403 ทั้งคู่",
+   "ok": true,
+   "actual": "ไม่มีปุ่ม override-open · API ตอบ 403 ทั้งคู่",
+   "ms": 1321
+  },
+  {
+   "id": "TC-G8-5",
+   "title": "แก้ผลของรายการที่ยังไม่เสร็จไม่ได้",
+   "refs": [
+    "FR-07",
+    "G8"
+   ],
+   "expected": "API ตอบ 409 · รายการได้ OK จากโมเดล และ data-original-status=OK",
+   "ok": true,
+   "actual": "API ตอบ 409 · รายการได้ OK จากโมเดล และ data-original-status=OK",
+   "ms": 3002
+  },
+  {
+   "id": "TC-AUD-1",
+   "title": "แก้ผล 2 ครั้ง เก็บประวัติครบและสถานะเดิมไม่เปลี่ยน",
+   "refs": [
+    "FR-07",
+    "G8",
+    "NFR-06"
+   ],
+   "expected": "original WARN · ประวัติ 2 แถวมีผู้แก้ เวลา และเหตุผล",
+   "ok": true,
+   "actual": "original WARN · ประวัติ 2 แถวมีผู้แก้ เวลา และเหตุผล",
+   "ms": 2764
+  },
+  {
+   "id": "TC-G9-1",
+   "title": "อัตราปกติไม่นับ INVALID/ERROR และเปลี่ยนตามการแก้ผล",
+   "refs": [
+    "FR-08",
+    "G9",
+    "G10"
+   ],
+   "expected": "50.0 แดง → 60.0 ไม่แดง · total 12 ทั้งสองครั้ง",
+   "ok": true,
+   "actual": "50.0 แดง → 60.0 ไม่แดง · total 12 ทั้งสองครั้ง",
+   "ms": 2483
+  },
+  {
+   "id": "TC-G9-2",
+   "title": "ตัวหารเป็น 0 แสดง NA",
+   "refs": [
+    "FR-08",
+    "G9",
+    "G10"
+   ],
+   "expected": "data-ok-rate=NA · ไม่แดง · total 2",
+   "ok": true,
+   "actual": "data-ok-rate=NA · ไม่แดง · total 2",
+   "ms": 1248
+  },
+  {
+   "id": "TC-G9-3",
+   "title": "ปัดครึ่งขึ้นทศนิยม 1 ตำแหน่ง",
+   "refs": [
+    "FR-08",
+    "G9"
+   ],
+   "expected": "6.3",
+   "ok": true,
+   "actual": "6.3",
+   "ms": 1284
+  },
+  {
+   "id": "TC-G9-4",
+   "title": "ปัดครึ่งขึ้นที่ค่าขอบ 0.04 · 0.05 · 0.06%",
+   "refs": [
+    "FR-08",
+    "G9"
+   ],
+   "expected": "0.0 · 0.1 · 0.1 ทั้งหมดเป็นสีแดง",
+   "ok": true,
+   "actual": "0.0/red · 0.1/red · 0.1/red",
+   "ms": 3895
+  },
+  {
+   "id": "TC-G10-1",
+   "title": "สีแดงที่ค่าขอบ 59.9 · 60.0 · 60.1",
+   "refs": [
+    "FR-08",
+    "G9",
+    "G10"
+   ],
+   "expected": "59.9 แดง · 60.0 ไม่แดง · 60.1 ไม่แดง",
+   "ok": true,
+   "actual": "59.9/red · 60.0/none · 60.1/none",
+   "ms": 3510
+  },
+  {
+   "id": "TC-G11-1",
+   "title": "ไฟล์ CSV ตรงคอลัมน์และตรงกับหน้ารายงาน",
+   "refs": [
+    "FR-08",
+    "G11"
+   ],
+   "expected": "9 คอลัมน์ตามลำดับ · ตัวเลขตรงทุกช่อง",
+   "ok": true,
+   "actual": "2026-12-19,U1,7,3,1,1,1,1,60.0",
+   "ms": 1073
+  },
+  {
+   "id": "TC-G12-1",
+   "title": "แต่ละเขตเห็นเฉพาะรายการของตัวเอง",
+   "refs": [
+    "FR-06",
+    "FR-10",
+    "G12"
+   ],
+   "expected": "staff1 เห็น U1 · staff2 เห็น U2 · reviewer1 เห็นทั้งคู่",
+   "ok": true,
+   "actual": "staff1 เห็น U1 · staff2 เห็น U2 · reviewer1 เห็นทั้งคู่",
+   "ms": 3518
+  },
+  {
+   "id": "TC-G12-2",
+   "title": "admin1 ส่งงาน ดูผล และดูรายงานไม่ได้",
+   "refs": [
+    "FR-10",
+    "G12"
+   ],
+   "expected": "ถูกพาไป /login หรือ 403 · API ตอบ 403",
+   "ok": true,
+   "actual": "ถูกพาไป /login หรือ 403 · API ตอบ 403",
+   "ms": 1771
+  },
+  {
+   "id": "TC-G12-3",
+   "title": "staff และ reviewer เข้าหน้าที่ไม่มีสิทธิ์ไม่ได้",
+   "refs": [
+    "FR-09",
+    "FR-10",
+    "G12"
+   ],
+   "expected": "ถูกพาไป /login หรือ 403 · API ตอบ 403",
+   "ok": true,
+   "actual": "ถูกพาไป /login หรือ 403 · API ตอบ 403",
+   "ms": 2355
+  },
+  {
+   "id": "TC-G12-4",
+   "title": "ไม่ล็อกอินเข้าหน้าใดไม่ได้",
+   "refs": [
+    "FR-01",
+    "FR-10",
+    "G12"
+   ],
+   "expected": "ถูกพาไป /login · API ตอบ 401",
+   "ok": true,
+   "actual": "ถูกพาไป /login · API ตอบ 401",
+   "ms": 2268
+  },
+  {
+   "id": "TC-UI-1",
+   "title": "แสดง 300 รายการในหน้าเดียว ใหม่อยู่บน",
+   "refs": [
+    "FR-06",
+    "NFR-08"
+   ],
+   "expected": "result-row 300 แถว · แถวแรกเป็นรายการล่าสุด",
+   "ok": true,
+   "actual": "result-row 300 แถว · แถวแรกเป็นรายการล่าสุด",
+   "ms": 4909
+  },
+  {
+   "id": "TC-LB-1",
+   "title": "งานกระจายไปทั้ง 2 upstream",
+   "refs": [
+    "FR-04",
+    "FR-09",
+    "FR-12"
+   ],
+   "expected": "upstream-row 2 แถว data-count > 0 สถานะ up · ที่อยู่ตรงกับในล็อก",
+   "ok": true,
+   "actual": "15 + 15 คำตอบ",
+   "ms": 4025
+  },
+  {
+   "id": "TC-LOG-1",
+   "title": "request_id และ upstream ตรงกับล็อก NGINX",
+   "refs": [
+    "FR-04",
+    "FR-06",
+    "NFR-06"
+   ],
+   "expected": "พบ 1 บรรทัด สถานะ 200 · upstream ตรง · ลงท้ายด้วยป้าย hw-24a-l278mu",
+   "ok": true,
+   "actual": "request_id ecf801760f30… → 172.21.0.2:8201",
+   "ms": 2770
+  },
+  {
+   "id": "TC-FO-1",
+   "title": "หยุด mock-ai-1 แล้วงานไม่ ERROR",
+   "refs": [
+    "FR-04",
+    "FR-09",
+    "NFR-03"
+   ],
+   "expected": "ครบ 20 รายการเป็น OK · /telemetry มี 2 แถว: mock-ai-1 เป็น down อีกแถวเป็น up",
+   "ok": true,
+   "actual": "OK 20 รายการ · 172.21.0.2:8201 down · 172.21.0.4:8101 up 20 คำตอบ",
+   "ms": 10447
+  },
+  {
+   "id": "TC-FO-2",
+   "title": "mock ทั้ง 2 ตัวเปิดใหม่แล้ว IP สลับกัน งานยังเดินต่อ",
+   "refs": [
+    "FR-04",
+    "FR-09",
+    "NFR-03"
+   ],
+   "expected": "IP ของ mock เปลี่ยนจริง · ครบ 10 รายการเป็น OK ไม่มี ERROR",
+   "ok": true,
+   "actual": "mock-ai-0 172.21.0.4 → 172.21.0.2 · OK 10 รายการ",
+   "ms": 2855
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "coolercheck-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node run.mjs", "gif": "node run.mjs --gif" },
+  "dependencies": { "playwright": "^1.57.0" }
+}
