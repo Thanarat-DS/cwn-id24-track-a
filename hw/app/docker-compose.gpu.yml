@@ -1,0 +1,7 @@
+# The web in AI_MODE=gpu: web + its own database only, calling NGINX on the GPU machine. Runs beside the mock stack.
+#   GPU_WEB_PORT=3450 docker compose -p gpu -f docker-compose.yml -f docker-compose.gpu.yml --env-file <env outside the repo> up -d --build db web
+services:
+  web:
+    depends_on: !override
+      db: {condition: service_healthy}
+    ports: !override ["127.0.0.1:${GPU_WEB_PORT:-3450}:3430"]

@@ -92,7 +92,35 @@ curl -fsS -X POST -H "X-Control-Token: $CONTROL_TOKEN" \
 
 ระหว่าง `train`/`eval` ใช้ชื่อ `train_NNNN.jpg`/`eval_NNNN.jpg` ตาม phase ปัจจุบัน; session ปฏิเสธชื่อซ้ำ, phase ไม่ตรง และภาพที่ไม่ใช่ JPEG. เก็บสำเนาเฟรมใน `.evidence_tools/` ที่ gitignore แล้ว. อย่าส่งเฟรมของ phase อื่นหรืออัปโหลดเข้า GitHub เอง
 
-เมื่อ log แสดง `GATE c1`, ทำ C1 บนเว็บในโหมด GPU: ตั้ง environment ของเว็บ `AI_MODE=gpu`, `AI_BASE_URL=<ค่า AI_BASE_URL จาก session>` (URL tunnel NGINX :8080), เปิดเว็บและส่ง 10 รายการแรกตาม `ORDER`. ตรวจ `results/deploy/E2E.md` และ upstream ของทั้งสอง GPU. บันทึกหน้าจอเว็บและสถานะตามวิธีจับ GIF ของทีมให้เป็น `evidence/gif/gpu-e2e.gif` (อย่าให้ token ปรากฏบนภาพ). ปล่อย gate หลังทำ C1 และบันทึก GIF เสร็จ:
+เมื่อ log แสดง `GATE c1` ให้เปิดเว็บโหมด GPU (`AI_BASE_URL_GPU` = ค่า `AI_BASE_URL` จาก session, `INSTANCE_ID` = `MODAL_TASK_ID`) ค่าที่ session พิมพ์เก็บในไฟล์นอก repo `/workspace/secrets/gpu-a.env` (สิทธิ์ 0600):
+
+```bash
+umask 077; cat > /workspace/secrets/gpu-a.env <<ENV
+AI_MODE=gpu
+AI_BASE_URL=$AI_BASE_URL_GPU
+STUDENT_TAG=hw-24a-l278mu
+VAST_INSTANCE_ID=$INSTANCE_ID
+GIT_COMMIT_SHORT=$(git -C /workspace/cwn-id24-track-a rev-parse --short HEAD 2>/dev/null || echo "$COMMIT")
+ENABLE_TEST_API=0
+BUG_MODE=0
+ENV
+GPU_WEB_PORT=3450 docker compose -p gpua -f docker-compose.yml -f docker-compose.gpu.yml \
+  --env-file /workspace/secrets/gpu-a.env up -d --build db web     # เว็บ + ฐานข้อมูลของตัวเอง ไม่ปนกับโหมดจำลอง
+curl -fsS http://127.0.0.1:3450/api/health
+```
+
+`VAST_INSTANCE_ID` คือ `MODAL_TASK_ID` ที่ session พิมพ์ (แสดงเป็น `instance=` ใน build-stamp) · ใช้ project ใหม่ที่ฐานข้อมูลว่าง เพื่อให้หน้าผลลัพธ์มีเฉพาะ 10 รายการของ C1
+
+จากนั้นทำ C1 ด้วยคำสั่งเดียว:
+
+```bash
+BASE_URL=http://127.0.0.1:3450 node dashboard/run_c1.mjs --manifest /workspace/t0_kit/p10/hidden_eval/manifest.csv \
+  --e2e ../results/deploy/E2E.md --gif ../evidence/gif/gpu-e2e.gif
+```
+
+สคริปต์ดึงเฉพาะ 10 รายการแรกของ `ORDER` ลงโฟลเดอร์ชั่วคราวสิทธิ์ 0700 (ลบเมื่อจบ) ส่งผ่านหน้า `/submit` รอจนได้สถานะครบ เปิด `/telemetry` ด้วย `admin1` แล้วเขียน GIF กับ `E2E.md` · เนื้อของชุดลับถูกเบลอ และถ้ายังอ่านได้บนหน้าใด สคริปต์จะหยุดโดยไม่สร้าง GIF · บรรทัดสุดท้ายต้องเป็น `C1 OK` · ฉาก `gpu-load` และ `gpu-failover` ใช้ `BASE_URL` เดียวกัน
+
+ปล่อย gate หลังได้ `C1 OK`:
 
 ```bash
 curl -fsS -X POST -H "X-Control-Token: $CONTROL_TOKEN" \
